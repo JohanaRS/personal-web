@@ -43,7 +43,7 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main>
+      <main className="theme-human-evolution">
         <Hero />
 
         {/* About Preview */}

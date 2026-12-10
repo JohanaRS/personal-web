@@ -4,33 +4,33 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Brand Colors - Johana Ríos · Human Evolution (Human-Centered Editorial) */
-  --background: oklch(0.975 0.007 100); /* Linen paper */
-  --foreground: oklch(0.23 0.02 125); /* Deep olive ink */
-  --card: oklch(0.952 0.012 105); /* Soft linen for surfaces */
-  --card-foreground: oklch(0.23 0.02 125);
-  --popover: oklch(0.985 0.005 100);
-  --popover-foreground: oklch(0.23 0.02 125);
-  --primary: oklch(0.42 0.075 128); /* Olive green, deepened for AA contrast */
-  --primary-foreground: oklch(0.985 0.005 100);
-  --secondary: oklch(0.91 0.022 115); /* Sage sand */
-  --secondary-foreground: oklch(0.23 0.02 125);
-  --muted: oklch(0.935 0.012 105);
-  --muted-foreground: oklch(0.43 0.02 120);
-  --accent: oklch(0.42 0.075 128); /* Olive green */
-  --accent-foreground: oklch(0.985 0.005 100);
+  /* Brand Colors - Johana Ríos */
+  --background: oklch(0.98 0.005 85); /* Warm off-white / cream */
+  --foreground: oklch(0.25 0.02 85); /* Dark charcoal for text */
+  --card: oklch(0.96 0.008 85); /* Light beige for cards */
+  --card-foreground: oklch(0.25 0.02 85);
+  --popover: oklch(0.98 0.005 85);
+  --popover-foreground: oklch(0.25 0.02 85);
+  --primary: oklch(0.45 0.08 125); /* Olive green accent */
+  --primary-foreground: oklch(0.98 0.005 85);
+  --secondary: oklch(0.92 0.015 85); /* Sand / light beige */
+  --secondary-foreground: oklch(0.25 0.02 85);
+  --muted: oklch(0.94 0.01 85); /* Muted beige */
+  --muted-foreground: oklch(0.45 0.02 85);
+  --accent: oklch(0.45 0.08 125); /* Olive green */
+  --accent-foreground: oklch(0.98 0.005 85);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.885 0.016 110); /* Hairline sage border */
-  --input: oklch(0.935 0.012 105);
-  --ring: oklch(0.42 0.075 128); /* Olive green ring */
+  --border: oklch(0.90 0.015 85); /* Soft beige border */
+  --input: oklch(0.94 0.01 85);
+  --ring: oklch(0.45 0.08 125); /* Olive green ring */
   --clay: oklch(0.52 0.12 45); /* Warm clay: "desired" series in the Leadership Radar */
   --chart-1: oklch(0.45 0.08 125);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.75rem;
+  --radius: 0.5rem;
   --sidebar: oklch(0.96 0.008 85);
   --sidebar-foreground: oklch(0.25 0.02 85);
   --sidebar-primary: oklch(0.45 0.08 125);
@@ -113,6 +113,113 @@
   background-color: color-mix(in oklab, var(--primary) 88%, var(--olive));
 }
 
+/*
+ * Button presentation variables. Defaults reproduce the production (main) button
+ * exactly, so tools and /growth-os render unchanged; .theme-human-evolution overrides them.
+ */
+[data-slot='button'] {
+  --btn-radius: calc(var(--radius) - 2px);
+  --btn-from: var(--primary);
+  --btn-via: var(--primary);
+  --btn-to: oklch(0.35 0.06 125);
+  --btn-hover-from: oklch(0.35 0.06 125);
+  --btn-hover-via: var(--primary);
+  --btn-hover-to: oklch(0.55 0.1 125);
+  --btn-hover-shadow: 0 0 20px rgba(85, 107, 47, 0.4);
+  --btn-hover-scale: 1.02;
+  --btn-active-scale: 0.98;
+  --btn-outline-width: 2px;
+  --btn-ring: color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+/*
+ * Human Evolution — Human-Centered Editorial (opt-in scope).
+ * Applied only to in-scope routes, header and footer. :root keeps production values.
+ * Palette source of truth: docs/design-system.md
+ */
+.theme-human-evolution {
+  /* Brand palette (exact HEX) */
+  --brand-primary: #203c3d; /* Deep Ocean */
+  --brand-signature: #85ced1; /* Aqua Splash */
+  --brand-ivory: #f5f1e8; /* Warm Ivory */
+  --brand-secondary: #a5b19a; /* Soft Sage */
+  --brand-warm: #b8715d; /* Terracotta */
+  --brand-graphite: #303638; /* Graphite */
+
+  /* Semantic: light surface (default inside the scope) */
+  --background: var(--brand-ivory);
+  --foreground: var(--brand-graphite);
+  --surface: color-mix(in oklab, var(--brand-ivory) 88%, var(--brand-secondary));
+  --surface-foreground: var(--brand-graphite);
+  --card: var(--surface);
+  --card-foreground: var(--brand-graphite);
+  --popover: var(--brand-ivory);
+  --popover-foreground: var(--brand-graphite);
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--brand-ivory);
+  --primary-hover: color-mix(in oklab, var(--brand-primary) 88%, var(--brand-signature));
+  --secondary: var(--brand-secondary);
+  --secondary-foreground: var(--brand-graphite);
+  --accent: var(--brand-signature); /* surface only: Aqua on Ivory is 1.59:1 */
+  --accent-foreground: var(--brand-primary);
+  --cta: var(--brand-signature);
+  --cta-foreground: var(--brand-primary);
+  --cta-hover: color-mix(in oklab, var(--brand-signature) 85%, var(--brand-ivory));
+  --signature: var(--brand-signature);
+  --warm: var(--brand-warm); /* large text, icons and graphics only (3.35:1) */
+  --muted: color-mix(in oklab, var(--brand-ivory) 80%, var(--brand-secondary));
+  --muted-foreground: color-mix(in oklab, var(--brand-graphite) 82%, var(--brand-ivory));
+  --border: color-mix(in oklab, var(--brand-primary) 16%, var(--brand-ivory));
+  --input: color-mix(in oklab, var(--brand-primary) 55%, var(--brand-ivory)); /* 3.26:1, WCAG 1.4.11 */
+  --ring: var(--brand-primary);
+  --radius: 0.75rem;
+
+  /* Section surfaces */
+  --hero: var(--brand-primary);
+  --hero-foreground: var(--brand-ivory);
+  /* Footer stays light: the footer logos have an opaque white background. */
+  --footer: var(--surface);
+  --footer-foreground: var(--brand-graphite);
+
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Dark Deep Ocean surface, nested inside the scope (e.g. hero, closing CTA). */
+.theme-human-evolution .surface-inverse {
+  --background: var(--brand-primary);
+  --foreground: var(--brand-ivory);
+  --surface: color-mix(in oklab, var(--brand-primary) 90%, var(--brand-signature));
+  --surface-foreground: var(--brand-ivory);
+  --card: var(--surface);
+  --card-foreground: var(--brand-ivory);
+  --muted-foreground: color-mix(in oklab, var(--brand-ivory) 78%, var(--brand-primary));
+  --primary: var(--brand-signature);
+  --primary-foreground: var(--brand-primary);
+  --primary-hover: color-mix(in oklab, var(--brand-signature) 85%, var(--brand-ivory));
+  --border: color-mix(in oklab, var(--brand-signature) 28%, var(--brand-primary));
+  --input: color-mix(in oklab, var(--brand-signature) 55%, var(--brand-primary));
+  --ring: var(--brand-signature);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.theme-human-evolution [data-slot='button'],
+.theme-human-evolution[data-slot='button'] {
+  --btn-radius: var(--radius-pill);
+  --btn-from: var(--primary);
+  --btn-via: var(--primary);
+  --btn-to: var(--primary);
+  --btn-hover-from: var(--primary-hover);
+  --btn-hover-via: var(--primary-hover);
+  --btn-hover-to: var(--primary-hover);
+  --btn-hover-shadow: 0 0 #0000;
+  --btn-hover-scale: 1;
+  --btn-active-scale: 0.98;
+  --btn-outline-width: 1px;
+  --btn-ring: var(--ring);
+}
+
 @theme inline {
   --font-display: var(--font-fraunces), Georgia, serif;
   --color-olive: var(--olive);
@@ -156,6 +263,61 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Human Evolution tokens: resolve only inside .theme-human-evolution */
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-signature: var(--brand-signature);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-warm: var(--brand-warm);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-cta: var(--cta);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-cta-hover: var(--cta-hover);
+  --color-signature: var(--signature);
+  --color-warm: var(--warm);
+  --color-hero: var(--hero);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-footer: var(--footer);
+  --color-footer-foreground: var(--footer-foreground);
+
+  /* Fluid type scale */
+  --text-display: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.025em;
+  --text-h1: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.01em;
+  --text-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.14em;
+  --text-eyebrow--font-weight: 500;
+
+  /* Spacing and widths */
+  --spacing-section: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --spacing-section-sm: clamp(3rem, 2rem + 4vw, 5.5rem);
+  --spacing-gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+  --container-content: 76rem;
+  --container-narrow: 48rem;
+  --container-measure: 62ch;
+
+  /* Surfaces */
+  --radius-card: calc(var(--radius) + 4px);
+  --radius-control: calc(var(--radius) - 2px);
+  --radius-pill: 9999px;
+  --shadow-soft: 0 1px 2px rgb(32 60 61 / 0.05), 0 12px 32px -16px rgb(32 60 61 / 0.18);
+  --shadow-hairline: 0 0 0 1px var(--border);
 }
 
 @layer base {
@@ -165,16 +327,14 @@
   body {
     @apply bg-background text-foreground;
   }
-  /* Human Evolution: editorial serif for headings across the site */
-  h1,
-  h2,
-  h3 {
+  .theme-human-evolution :where(h1, h2, h3) {
     font-family: var(--font-fraunces), Georgia, serif;
     font-optical-sizing: auto;
     letter-spacing: -0.015em;
   }
-  ::selection {
-    background-color: color-mix(in oklab, var(--primary) 22%, transparent);
+  .theme-human-evolution ::selection {
+    background-color: color-mix(in oklab, var(--brand-signature) 45%, transparent);
+    color: var(--brand-primary);
   }
 }
 

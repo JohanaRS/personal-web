@@ -65,7 +65,7 @@ export default function RecursosPage() {
   return (
     <>
       <Header />
-      <main className="pt-16 lg:pt-20">
+      <main className="theme-human-evolution pt-16 lg:pt-20">
         <section className="bg-gradient-to-b from-secondary/30 to-background py-16 lg:py-24">
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
             <span className="text-sm font-medium uppercase tracking-wider text-primary">Recursos</span>
