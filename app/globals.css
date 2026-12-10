@@ -4,33 +4,33 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Brand Colors - Johana Ríos */
-  --background: oklch(0.98 0.005 85); /* Warm off-white / cream */
-  --foreground: oklch(0.25 0.02 85); /* Dark charcoal for text */
-  --card: oklch(0.96 0.008 85); /* Light beige for cards */
-  --card-foreground: oklch(0.25 0.02 85);
-  --popover: oklch(0.98 0.005 85);
-  --popover-foreground: oklch(0.25 0.02 85);
-  --primary: oklch(0.45 0.08 125); /* Olive green accent */
-  --primary-foreground: oklch(0.98 0.005 85);
-  --secondary: oklch(0.92 0.015 85); /* Sand / light beige */
-  --secondary-foreground: oklch(0.25 0.02 85);
-  --muted: oklch(0.94 0.01 85); /* Muted beige */
-  --muted-foreground: oklch(0.45 0.02 85);
-  --accent: oklch(0.45 0.08 125); /* Olive green */
-  --accent-foreground: oklch(0.98 0.005 85);
+  /* Brand Colors - Johana Ríos · Human Evolution (Human-Centered Editorial) */
+  --background: oklch(0.975 0.007 100); /* Linen paper */
+  --foreground: oklch(0.23 0.02 125); /* Deep olive ink */
+  --card: oklch(0.952 0.012 105); /* Soft linen for surfaces */
+  --card-foreground: oklch(0.23 0.02 125);
+  --popover: oklch(0.985 0.005 100);
+  --popover-foreground: oklch(0.23 0.02 125);
+  --primary: oklch(0.42 0.075 128); /* Olive green, deepened for AA contrast */
+  --primary-foreground: oklch(0.985 0.005 100);
+  --secondary: oklch(0.91 0.022 115); /* Sage sand */
+  --secondary-foreground: oklch(0.23 0.02 125);
+  --muted: oklch(0.935 0.012 105);
+  --muted-foreground: oklch(0.43 0.02 120);
+  --accent: oklch(0.42 0.075 128); /* Olive green */
+  --accent-foreground: oklch(0.985 0.005 100);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.90 0.015 85); /* Soft beige border */
-  --input: oklch(0.94 0.01 85);
-  --ring: oklch(0.45 0.08 125); /* Olive green ring */
+  --border: oklch(0.885 0.016 110); /* Hairline sage border */
+  --input: oklch(0.935 0.012 105);
+  --ring: oklch(0.42 0.075 128); /* Olive green ring */
   --clay: oklch(0.52 0.12 45); /* Warm clay: "desired" series in the Leadership Radar */
   --chart-1: oklch(0.45 0.08 125);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.5rem;
+  --radius: 0.75rem;
   --sidebar: oklch(0.96 0.008 85);
   --sidebar-foreground: oklch(0.25 0.02 85);
   --sidebar-primary: oklch(0.45 0.08 125);
@@ -164,6 +164,17 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  /* Human Evolution: editorial serif for headings across the site */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 22%, transparent);
   }
 }
 

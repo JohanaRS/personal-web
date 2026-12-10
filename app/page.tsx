@@ -54,7 +54,7 @@ export default function Home() {
                 <span className="text-primary font-medium text-sm uppercase tracking-wider">
                   Sobre mí
                 </span>
-                <h2 className="mt-4 text-2xl sm:text-3xl font-semibold text-foreground leading-tight text-balance">
+                <h2 className="mt-4 text-3xl sm:text-4xl font-normal text-foreground leading-tight text-balance">
                   Soy Johana Ríos
                 </h2>
                 <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed">
@@ -75,8 +75,8 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="bg-background rounded-2xl p-8 border border-border">
-                <h3 className="text-lg font-semibold text-foreground mb-6">
+              <div className="bg-background rounded-3xl p-8 lg:p-10 border border-border shadow-sm">
+                <h3 className="text-xl font-medium italic text-foreground mb-6 pb-4 border-b border-border">
                   Mi enfoque integra
                 </h3>
                 <ul className="space-y-4">
@@ -105,7 +105,7 @@ export default function Home() {
               <span className="text-primary font-medium text-sm uppercase tracking-wider">
                 Servicios
               </span>
-              <h2 className="mt-4 text-2xl sm:text-3xl font-semibold text-foreground leading-tight">
+              <h2 className="mt-4 text-3xl sm:text-4xl font-normal text-foreground leading-tight text-balance">
                 Formas de acompañarte
               </h2>
               <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
@@ -118,18 +118,18 @@ export default function Home() {
                 <Link
                   key={service.title}
                   href={service.href}
-                  className="group bg-card rounded-xl p-6 border border-border transition-all duration-300 hover:shadow-lg hover:border-primary/30 hover:-translate-y-1"
+                  className="group flex flex-col bg-card rounded-2xl p-6 border border-border transition-all duration-300 hover:shadow-md hover:border-primary/40 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 transition-all duration-300 group-hover:bg-primary/20">
-                    <service.icon className="w-6 h-6 text-primary" />
+                  <div className="w-12 h-12 rounded-full border border-primary/25 bg-background flex items-center justify-center mb-5 transition-all duration-300 group-hover:bg-primary group-hover:border-primary">
+                    <service.icon className="w-5 h-5 text-primary transition-colors duration-300 group-hover:text-primary-foreground" />
                   </div>
-                  <h3 className="font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+                  <h3 className="text-lg font-medium leading-snug text-foreground mb-2 group-hover:text-primary transition-colors">
                     {service.title}
                   </h3>
                   <p className="text-sm text-muted-foreground mb-4">
                     {service.description}
                   </p>
-                  <span className="text-sm font-medium text-primary inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                  <span className="mt-auto text-sm font-medium text-primary inline-flex items-center gap-1 group-hover:gap-2 transition-all">
                     Ver más
                     <ArrowRight className="w-4 h-4" />
                   </span>
@@ -154,7 +154,7 @@ export default function Home() {
         {/* Final CTA */}
         <section className="py-20 lg:py-28 bg-card">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-2xl sm:text-3xl font-semibold text-foreground mb-4 text-balance">
+            <h2 className="text-3xl sm:text-4xl font-normal text-foreground mb-5 text-balance">
               {"¿Listo/a para dar el primer paso?"}
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-8 max-w-2xl mx-auto">

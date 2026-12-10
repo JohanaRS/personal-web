@@ -49,7 +49,7 @@ export function FAQ() {
           <span className="text-primary font-medium text-sm uppercase tracking-wider">
             Dudas
           </span>
-          <h2 className="mt-4 text-3xl sm:text-4xl font-semibold text-foreground leading-tight text-balance">
+          <h2 className="mt-4 text-3xl sm:text-4xl font-normal text-foreground leading-tight text-balance">
             Preguntas frecuentes
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
@@ -63,9 +63,9 @@ export function FAQ() {
             <AccordionItem 
               key={index} 
               value={`item-${index}`}
-              className="border-b border-border/50"
+              className="border-b border-border"
             >
-              <AccordionTrigger className="text-left text-base font-medium text-foreground hover:text-primary hover:no-underline py-5">
+              <AccordionTrigger className="text-left font-display text-lg font-normal text-foreground hover:text-primary hover:no-underline py-6">
                 {faq.question}
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground leading-relaxed text-base">

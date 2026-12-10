@@ -9,7 +9,7 @@ export function Hero() {
       className="relative min-h-screen flex items-center justify-center pt-16 lg:pt-24"
     >
       {/* Subtle background pattern */}
-      <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 to-background" />
+      <div className="absolute inset-x-0 top-0 h-2/3 bg-card" aria-hidden="true" />
       
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -25,7 +25,7 @@ export function Hero() {
               ].map((badge) => (
                 <span
                   key={badge}
-                  className="inline-flex items-center px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-medium"
+                  className="inline-flex items-center px-3 py-1.5 rounded-full border border-primary/25 bg-background/70 text-primary text-xs font-medium tracking-wide"
                 >
                   {badge}
                 </span>
@@ -33,9 +33,9 @@ export function Hero() {
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-semibold text-foreground leading-tight tracking-tight text-balance mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-5xl xl:text-[4rem] font-normal text-foreground leading-[1.08] tracking-tight text-balance mb-8">
               Claridad para avanzar,{" "}
-              <span className="text-primary">consciencia para sostener el camino</span>
+              <span className="text-primary italic">consciencia para sostener el camino</span>
             </h1>
 
             {/* Subheadline */}
@@ -72,11 +72,11 @@ export function Hero() {
           <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
             <div className="relative">
               {/* Decorative elements */}
-              <div className="absolute -inset-4 bg-primary/5 rounded-3xl -rotate-3 hidden lg:block" />
-              <div className="absolute -inset-4 border-2 border-primary/20 rounded-3xl rotate-2 hidden lg:block" />
+              <div className="absolute inset-0 translate-x-5 translate-y-5 rounded-t-[12rem] rounded-b-3xl bg-secondary hidden lg:block" aria-hidden="true" />
+              <div className="absolute -inset-3 rounded-t-[13rem] rounded-b-[2rem] border border-primary/30 hidden lg:block" aria-hidden="true" />
               
               {/* Image container */}
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+              <div className="relative rounded-t-[10rem] lg:rounded-t-[12rem] rounded-b-3xl overflow-hidden shadow-xl">
                 <Image
                   src="/images/johana-hero.jpg"
                   alt="Johana Ríos, coach en PNL y facilitadora de procesos de cambio"
@@ -91,8 +91,8 @@ export function Hero() {
         </div>
 
         {/* Trust indicators */}
-        <div className="mt-16 pt-10 border-t border-border/50">
-          <p className="text-sm text-muted-foreground mb-6 text-center">
+        <div className="mt-20 pt-10 border-t border-border">
+          <p className="font-display italic text-base text-muted-foreground mb-6 text-center">
             Para quienes buscan:
           </p>
           <div className="flex flex-wrap justify-center gap-4 text-sm font-medium text-foreground/70">
@@ -105,7 +105,7 @@ export function Hero() {
             ].map((item) => (
               <span
                 key={item}
-                className="px-4 py-2 rounded-full bg-card border border-border transition-all duration-300 hover:border-primary/40 hover:bg-primary/5 hover:text-primary cursor-default"
+                className="px-4 py-2 rounded-full bg-background border border-border transition-all duration-300 hover:border-primary/40 hover:bg-primary/5 hover:text-primary cursor-default"
               >
                 {item}
               </span>
