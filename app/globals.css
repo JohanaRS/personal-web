@@ -204,6 +204,37 @@
   color: var(--foreground);
 }
 
+/* Deeper Deep Ocean for the footer, so it separates from the closing CTA band. */
+.theme-human-evolution .surface-inverse.surface-deep {
+  background-color: color-mix(in oklab, var(--brand-primary) 82%, var(--brand-graphite));
+}
+
+/* Logos are opaque white PNGs: multiply blends their white field into the Ivory surface. */
+.theme-human-evolution .logo-blend {
+  mix-blend-mode: multiply;
+}
+
+/* Single staggered entrance for the hero. */
+@keyframes he-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.theme-human-evolution .he-rise {
+  animation: he-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--he-delay, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-human-evolution .he-rise {
+    animation: none;
+  }
+}
+
 .theme-human-evolution [data-slot='button'],
 .theme-human-evolution[data-slot='button'] {
   --btn-radius: var(--radius-pill);

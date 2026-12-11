@@ -71,8 +71,8 @@ export function Header() {
     <header
       className={`theme-human-evolution fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-background/90 backdrop-blur-md border-b border-border"
-          : "bg-transparent border-b border-transparent"
+          ? "bg-background/95 backdrop-blur-md border-b border-border shadow-[0_8px_24px_-18px_color-mix(in_oklab,var(--brand-primary)_45%,transparent)]"
+          : "bg-background border-b border-transparent"
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -85,7 +85,7 @@ export function Header() {
               alt="Johana Ríos - Liderazgo, Coaching, Calidad"
               width={160}
               height={80}
-              className="hidden lg:block h-14 w-auto object-contain"
+              className="logo-blend hidden lg:block h-14 w-auto object-contain"
               priority
             />
             {/* Isotipo para tablet y mobile */}
@@ -94,7 +94,7 @@ export function Header() {
               alt="Johana Ríos"
               width={44}
               height={44}
-              className="lg:hidden h-10 w-10 object-contain"
+              className="logo-blend lg:hidden h-10 w-10 object-contain"
               priority
             />
           </Link>
@@ -144,7 +144,7 @@ export function Header() {
               </button>
               
               {servicesOpen && (
-                <div className="absolute top-full left-0 mt-1 w-64 bg-background border border-border rounded-xl shadow-lg py-2 z-50">
+                <div className="absolute top-full left-0 mt-1 w-64 bg-background border border-primary/15 rounded-xl shadow-[0_18px_40px_-20px_color-mix(in_oklab,var(--brand-primary)_40%,transparent)] py-2 z-50">
                   <Link
                     href="/servicios"
                     className="block px-4 py-2.5 text-sm font-medium text-foreground hover:bg-primary/10 hover:text-primary transition-colors duration-200 border-b border-border mb-1"
@@ -189,7 +189,7 @@ export function Header() {
               </button>
               
               {resourcesOpen && (
-                <div className="absolute top-full left-0 mt-1 w-60 bg-background border border-border rounded-xl shadow-lg py-2 z-50">
+                <div className="absolute top-full left-0 mt-1 w-60 bg-background border border-primary/15 rounded-xl shadow-[0_18px_40px_-20px_color-mix(in_oklab,var(--brand-primary)_40%,transparent)] py-2 z-50">
                   <Link
                     href="/recursos"
                     className="block px-4 py-2.5 text-sm font-medium text-foreground hover:bg-primary/10 hover:text-primary transition-colors duration-200 border-b border-border mb-1"
