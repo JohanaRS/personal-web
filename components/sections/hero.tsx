@@ -6,17 +6,17 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="relative min-h-screen flex items-center justify-center pt-16 lg:pt-24"
+      className="surface-inverse relative isolate overflow-hidden pt-16 lg:pt-20"
     >
-      {/* Subtle background pattern */}
-      <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 to-background" />
-      
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 pt-10 pb-12 lg:pt-14 lg:pb-14 xl:pt-16">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
           {/* Content */}
-          <div className="text-center lg:text-left order-2 lg:order-1">
+          <div className="lg:col-span-7 order-2 lg:order-1 min-w-0">
             {/* Badges */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-8">
+            <div
+              className="he-rise flex flex-wrap items-center gap-2 mb-6 lg:mb-8"
+              style={{ ["--he-delay" as string]: "0ms" }}
+            >
               {[
                 "Liderazgo",
                 "Coaching con programación neurolingüística",
@@ -25,7 +25,7 @@ export function Hero() {
               ].map((badge) => (
                 <span
                   key={badge}
-                  className="inline-flex items-center px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-medium"
+                  className="inline-flex items-center px-3 py-1.5 rounded-full border border-border text-foreground/85 text-xs font-medium tracking-wide"
                 >
                   {badge}
                 </span>
@@ -33,56 +33,79 @@ export function Hero() {
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-semibold text-foreground leading-tight tracking-tight text-balance mb-6">
+            <h1
+              className="he-rise font-display text-[clamp(2.5rem,1.2rem+3.6vw,4.75rem)] leading-[1.04] tracking-[-0.025em] font-light text-foreground text-balance mb-6 lg:mb-8"
+              style={{ ["--he-delay" as string]: "120ms" }}
+            >
               Claridad para avanzar,{" "}
-              <span className="text-primary">consciencia para sostener el camino</span>
+              <span className="text-primary italic font-normal">consciencia para sostener el camino</span>
             </h1>
 
-            {/* Subheadline */}
-            <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-6 text-pretty">
-              Coaching con Programación Neurolingüística para acompañarte en tus 
-              procesos personales y profesionales, con un enfoque humano, consciente 
-              y sostenible.
-            </p>
+            <div
+              className="he-rise lg:pl-8 lg:border-l lg:border-border"
+              style={{ ["--he-delay" as string]: "240ms" }}
+            >
+              {/* Subheadline */}
+              <p className="text-lg xl:text-xl text-foreground/90 leading-relaxed max-w-2xl mb-4 text-pretty">
+                Coaching con Programación Neurolingüística para acompañarte en tus 
+                procesos personales y profesionales, con un enfoque humano, consciente 
+                y sostenible.
+              </p>
 
-            {/* Supporting text */}
-            <p className="text-base text-muted-foreground/80 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-10 text-pretty">
-              Te acompaño en procesos de cambio, toma de decisiones, desarrollo 
-              personal, liderazgo y trabajo en equipo. Cada camino es único, y 
-              estoy aquí para recorrerlo contigo.
-            </p>
+              {/* Supporting text */}
+              <p className="text-base text-muted-foreground leading-relaxed max-w-xl mb-8 text-pretty">
+                Te acompaño en procesos de cambio, toma de decisiones, desarrollo 
+                personal, liderazgo y trabajo en equipo. Cada camino es único, y 
+                estoy aquí para recorrerlo contigo.
+              </p>
 
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-4">
-              <Button asChild size="lg" className="text-base px-8 group">
-                <a href="/sobre-mi#como-acompano">
-                  Conocer cómo acompaño
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </a>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="text-base px-8">
-                <a href="/contacto">
-                  Conversemos
-                </a>
-              </Button>
+              {/* CTAs */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+                <Button asChild size="lg" className="h-12 text-base px-8 group">
+                  <a href="/sobre-mi#como-acompano">
+                    Conocer cómo acompaño
+                    <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="h-12 text-base px-8 border-foreground/45 text-foreground hover:bg-foreground hover:text-background hover:border-foreground"
+                >
+                  <a href="/contacto">
+                    Conversemos
+                  </a>
+                </Button>
+              </div>
             </div>
           </div>
 
           {/* Image */}
-          <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
-            <div className="relative">
-              {/* Decorative elements */}
-              <div className="absolute -inset-4 bg-primary/5 rounded-3xl -rotate-3 hidden lg:block" />
-              <div className="absolute -inset-4 border-2 border-primary/20 rounded-3xl rotate-2 hidden lg:block" />
-              
+          <div
+            className="he-rise lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end"
+            style={{ ["--he-delay" as string]: "80ms" }}
+          >
+            <div className="relative w-56 sm:w-72 lg:w-full lg:max-w-[360px] xl:max-w-[400px]">
+              {/* Decorative arches */}
+              <div
+                className="absolute inset-0 translate-x-3 translate-y-3 lg:translate-x-5 lg:translate-y-5 rounded-t-full rounded-b-2xl bg-signature/15"
+                aria-hidden="true"
+              />
+              <div
+                className="absolute -inset-2.5 lg:-inset-3.5 rounded-t-full rounded-b-3xl border border-signature/60"
+                aria-hidden="true"
+              />
+
               {/* Image container */}
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+              <div className="relative aspect-[4/5] rounded-t-full rounded-b-2xl overflow-hidden">
                 <Image
                   src="/images/johana-hero.jpg"
                   alt="Johana Ríos, coach en PNL y facilitadora de procesos de cambio"
                   width={500}
                   height={600}
-                  className="object-cover object-top w-72 h-80 sm:w-80 sm:h-96 lg:w-[400px] lg:h-[500px]"
+                  sizes="(min-width: 1280px) 400px, (min-width: 1024px) 360px, (min-width: 640px) 288px, 224px"
+                  className="object-cover object-top w-full h-full"
                   priority
                 />
               </div>
@@ -91,11 +114,11 @@ export function Hero() {
         </div>
 
         {/* Trust indicators */}
-        <div className="mt-16 pt-10 border-t border-border/50">
-          <p className="text-sm text-muted-foreground mb-6 text-center">
+        <div className="mt-12 lg:mt-14 pt-7 border-t border-border flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-10">
+          <p className="font-display italic text-lg text-primary shrink-0">
             Para quienes buscan:
           </p>
-          <div className="flex flex-wrap justify-center gap-4 text-sm font-medium text-foreground/70">
+          <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-foreground/85">
             {[
               "Claridad interior",
               "Transitar cambios",
@@ -105,8 +128,9 @@ export function Hero() {
             ].map((item) => (
               <span
                 key={item}
-                className="px-4 py-2 rounded-full bg-card border border-border transition-all duration-300 hover:border-primary/40 hover:bg-primary/5 hover:text-primary cursor-default"
+                className="inline-flex items-center gap-2.5"
               >
+                <span className="h-1.5 w-1.5 rounded-full bg-signature" aria-hidden="true" />
                 {item}
               </span>
             ))}

@@ -42,33 +42,36 @@ const faqs = [
 
 export function FAQ() {
   return (
-    <section className="py-20 lg:py-32 bg-background">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <section className="py-section-sm lg:py-section bg-background">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 grid lg:grid-cols-12 items-start gap-8 lg:gap-12">
         {/* Header */}
-        <div className="text-center mb-12">
-          <span className="text-primary font-medium text-sm uppercase tracking-wider">
-            Dudas
-          </span>
-          <h2 className="mt-4 text-3xl sm:text-4xl font-semibold text-foreground leading-tight text-balance">
-            Preguntas frecuentes
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Respuestas a las consultas más comunes antes de empezar.
-          </p>
+        <div className="lg:col-span-4">
+          <div className="lg:pt-6">
+            <span className="text-eyebrow uppercase text-primary">
+              Dudas
+            </span>
+            <h2 className="mt-5 text-h1 font-light text-foreground text-balance">
+              Preguntas frecuentes
+            </h2>
+            <p className="mt-5 text-body text-muted-foreground max-w-sm text-pretty">
+              Respuestas a las consultas más comunes antes de empezar.
+            </p>
+            <span className="mt-8 block h-px w-16 bg-warm" aria-hidden="true" />
+          </div>
         </div>
 
         {/* Accordion */}
-        <Accordion type="single" collapsible className="w-full">
+        <Accordion type="single" collapsible className="w-full lg:col-span-8 border-t border-primary/20">
           {faqs.map((faq, index) => (
             <AccordionItem 
               key={index} 
               value={`item-${index}`}
-              className="border-b border-border/50"
+              className="border-b border-primary/20"
             >
-              <AccordionTrigger className="text-left text-base font-medium text-foreground hover:text-primary hover:no-underline py-5">
+              <AccordionTrigger className="text-left font-display text-xl sm:text-2xl font-light text-foreground hover:text-primary hover:no-underline py-6 sm:py-7 data-[state=open]:text-primary [&>svg]:h-5 [&>svg]:w-5 [&>svg]:text-primary">
                 {faq.question}
               </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground leading-relaxed text-base">
+              <AccordionContent className="text-muted-foreground leading-relaxed text-base sm:text-lg max-w-2xl">
                 {faq.answer}
               </AccordionContent>
             </AccordionItem>

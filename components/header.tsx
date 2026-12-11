@@ -69,34 +69,38 @@ export function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`theme-human-evolution fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-background/95 backdrop-blur-sm shadow-sm"
-          : "bg-transparent"
+          ? "bg-background/95 backdrop-blur-md border-b border-border shadow-[0_8px_24px_-18px_color-mix(in_oklab,var(--brand-primary)_45%,transparent)]"
+          : "bg-background border-b border-transparent"
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between lg:h-20">
           {/* Logo */}
-          <Link href="/" className="flex-shrink-0 transition-opacity duration-300 hover:opacity-85">
-            {/* Logo principal para desktop */}
-            <Image
-              src="/images/logo-principal.png"
-              alt="Johana Ríos - Liderazgo, Coaching, Calidad"
-              width={160}
-              height={80}
-              className="hidden lg:block h-14 w-auto object-contain"
-              priority
-            />
+          <Link href="/" className="flex shrink-0 items-center transition-opacity duration-300 hover:opacity-85">
+            {/* Logo principal para desktop: the asset's mark fills ~87%x57% of its square canvas, so it is cropped to its visible area. */}
+            <span className="relative hidden lg:block h-12 w-20 overflow-hidden">
+              <Image
+                src="/images/logo-principal.png"
+                alt="Johana Ríos - Liderazgo, Coaching, Calidad"
+                width={88}
+                height={88}
+                className="logo-blend absolute left-1/2 top-1/2 h-[88px] w-[88px] max-w-none -translate-x-1/2 -translate-y-1/2"
+                priority
+              />
+            </span>
             {/* Isotipo para tablet y mobile */}
-            <Image
-              src="/images/logo-isotipo.png"
-              alt="Johana Ríos"
-              width={44}
-              height={44}
-              className="lg:hidden h-10 w-10 object-contain"
-              priority
-            />
+            <span className="relative block lg:hidden h-10 w-10 overflow-hidden">
+              <Image
+                src="/images/logo-isotipo.png"
+                alt="Johana Ríos"
+                width={52}
+                height={52}
+                className="logo-blend absolute left-1/2 top-1/2 h-[52px] w-[52px] max-w-none -translate-x-1/2 -translate-y-1/2"
+                priority
+              />
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -144,7 +148,7 @@ export function Header() {
               </button>
               
               {servicesOpen && (
-                <div className="absolute top-full left-0 mt-1 w-64 bg-background border border-border rounded-xl shadow-lg py-2 z-50">
+                <div className="absolute top-full left-0 mt-1 w-64 bg-background border border-primary/15 rounded-xl shadow-[0_18px_40px_-20px_color-mix(in_oklab,var(--brand-primary)_40%,transparent)] py-2 z-50">
                   <Link
                     href="/servicios"
                     className="block px-4 py-2.5 text-sm font-medium text-foreground hover:bg-primary/10 hover:text-primary transition-colors duration-200 border-b border-border mb-1"
@@ -189,7 +193,7 @@ export function Header() {
               </button>
               
               {resourcesOpen && (
-                <div className="absolute top-full left-0 mt-1 w-60 bg-background border border-border rounded-xl shadow-lg py-2 z-50">
+                <div className="absolute top-full left-0 mt-1 w-60 bg-background border border-primary/15 rounded-xl shadow-[0_18px_40px_-20px_color-mix(in_oklab,var(--brand-primary)_40%,transparent)] py-2 z-50">
                   <Link
                     href="/recursos"
                     className="block px-4 py-2.5 text-sm font-medium text-foreground hover:bg-primary/10 hover:text-primary transition-colors duration-200 border-b border-border mb-1"
