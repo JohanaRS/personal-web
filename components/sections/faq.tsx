@@ -43,10 +43,10 @@ const faqs = [
 export function FAQ() {
   return (
     <section className="py-section-sm lg:py-section bg-background">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 grid lg:grid-cols-12 items-start gap-8 lg:gap-12">
         {/* Header */}
         <div className="lg:col-span-4">
-          <div className="lg:sticky lg:top-32">
+          <div className="lg:pt-6">
             <span className="text-eyebrow uppercase text-primary">
               Dudas
             </span>

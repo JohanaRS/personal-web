@@ -210,9 +210,13 @@
 }
 
 /* Logos are opaque white PNGs: multiply blends their white field into the Ivory surface. */
-.theme-human-evolution .logo-blend {
+  /* The logo PNGs are RGB with a baked checkerboard (#fff / #f5f5f5).
+     brightness(1.05) flattens both squares to pure white so multiply
+     can then drop them onto the light surface without a visible grid. */
+  .theme-human-evolution .logo-blend {
+  filter: brightness(1.05);
   mix-blend-mode: multiply;
-}
+  }
 
 /* Single staggered entrance for the hero. */
 @keyframes he-rise {

@@ -84,13 +84,9 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="lg:col-span-6 relative">
-                <div
-                  className="absolute -inset-3 rounded-t-full rounded-b-3xl border border-primary/20 hidden sm:block"
-                  aria-hidden="true"
-                />
-                <div className="relative bg-card rounded-t-full rounded-b-2xl px-7 sm:px-12 lg:px-14 pt-28 sm:pt-36 lg:pt-40 pb-10 sm:pb-12">
-                  <h3 className="text-h3 font-normal italic text-primary text-center mb-8">
+              <div className="lg:col-span-6">
+                <div className="bg-card rounded-2xl border border-primary/10 p-7 sm:p-10 lg:p-12">
+                  <h3 className="text-h3 font-normal italic text-primary mb-6">
                     Mi enfoque integra
                   </h3>
                   <ul className="flex flex-col border-t border-primary/15">
@@ -140,26 +136,26 @@ export default function Home() {
                     href={service.href}
                     style={{ ["--svc" as string]: accent.color }}
                     className={`group relative flex flex-col overflow-hidden bg-background rounded-2xl border border-primary/15 p-6 sm:p-7 transition-colors duration-300 hover:border-(--svc) focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
-                      isFeatured ? "lg:col-span-3 lg:p-10 lg:min-h-72" : "lg:col-span-2 lg:min-h-64"
+                      isFeatured ? "lg:col-span-3 lg:p-9" : "lg:col-span-2"
                     } ${index === featuredServices.length - 1 ? "sm:col-span-2 lg:col-span-2" : ""}`}
                   >
                     <span
-                      className="absolute -right-10 -top-10 h-28 w-28 rounded-full border border-(--svc) opacity-40 transition-transform duration-500 group-hover:scale-125"
+                      className="absolute -right-10 -top-10 h-24 w-24 rounded-full border border-(--svc) opacity-40 transition-transform duration-500 group-hover:scale-125"
                       aria-hidden="true"
                     />
                     <div
-                      className={`w-11 h-11 rounded-full flex items-center justify-center mb-8 bg-(--svc) ${accent.iconClass}`}
+                      className={`w-11 h-11 rounded-full flex items-center justify-center mb-5 bg-(--svc) ${accent.iconClass}`}
                     >
                       <service.icon className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <h3
-                      className={`font-normal text-foreground mb-3 text-balance ${
-                        isFeatured ? "text-h2" : "text-h3"
+                      className={`font-normal text-foreground mb-2 text-balance ${
+                        isFeatured ? "text-h3 lg:text-[1.875rem] lg:leading-tight" : "text-h3"
                       }`}
                     >
                       {service.title}
                     </h3>
-                    <p className={`text-muted-foreground mb-8 text-pretty ${isFeatured ? "text-body max-w-md" : "text-sm leading-relaxed"}`}>
+                    <p className={`text-muted-foreground mb-6 text-pretty ${isFeatured ? "text-body max-w-md" : "text-sm leading-relaxed"}`}>
                       {service.description}
                     </p>
                     <span className="mt-auto text-sm font-medium text-primary inline-flex items-center gap-1.5 group-hover:gap-3 transition-all">
@@ -187,7 +183,12 @@ export default function Home() {
 
         {/* Final CTA */}
         <section className="surface-inverse relative isolate overflow-hidden py-section">
-          <EvolutionLines className="pointer-events-none absolute -left-32 top-1/2 -z-10 h-[150%] w-auto -translate-y-1/2 -scale-x-100 text-signature opacity-25" />
+          <div
+            className="pointer-events-none absolute inset-y-0 left-0 -z-10 hidden xl:block w-[calc((100%-56rem)/2-2rem)] overflow-hidden"
+            aria-hidden="true"
+          >
+            <EvolutionLines className="absolute right-0 top-0 h-full w-auto -scale-x-100 text-signature opacity-20" />
+          </div>
           <div className="mx-auto max-w-4xl px-5 sm:px-6 lg:px-8 text-center">
             <h2 className="text-display font-light text-foreground mb-8 text-balance">
               {"¿Listo/a para dar el "}

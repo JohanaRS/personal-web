@@ -78,25 +78,29 @@ export function Header() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between lg:h-20">
           {/* Logo */}
-          <Link href="/" className="flex-shrink-0 transition-opacity duration-300 hover:opacity-85">
-            {/* Logo principal para desktop */}
-            <Image
-              src="/images/logo-principal.png"
-              alt="Johana Ríos - Liderazgo, Coaching, Calidad"
-              width={160}
-              height={80}
-              className="logo-blend hidden lg:block h-14 w-auto object-contain"
-              priority
-            />
+          <Link href="/" className="flex shrink-0 items-center transition-opacity duration-300 hover:opacity-85">
+            {/* Logo principal para desktop: the asset's mark fills ~87%x57% of its square canvas, so it is cropped to its visible area. */}
+            <span className="relative hidden lg:block h-12 w-20 overflow-hidden">
+              <Image
+                src="/images/logo-principal.png"
+                alt="Johana Ríos - Liderazgo, Coaching, Calidad"
+                width={88}
+                height={88}
+                className="logo-blend absolute left-1/2 top-1/2 h-[88px] w-[88px] max-w-none -translate-x-1/2 -translate-y-1/2"
+                priority
+              />
+            </span>
             {/* Isotipo para tablet y mobile */}
-            <Image
-              src="/images/logo-isotipo.png"
-              alt="Johana Ríos"
-              width={44}
-              height={44}
-              className="logo-blend lg:hidden h-10 w-10 object-contain"
-              priority
-            />
+            <span className="relative block lg:hidden h-10 w-10 overflow-hidden">
+              <Image
+                src="/images/logo-isotipo.png"
+                alt="Johana Ríos"
+                width={52}
+                height={52}
+                className="logo-blend absolute left-1/2 top-1/2 h-[52px] w-[52px] max-w-none -translate-x-1/2 -translate-y-1/2"
+                priority
+              />
+            </span>
           </Link>
 
           {/* Desktop Navigation */}

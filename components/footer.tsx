@@ -25,30 +25,34 @@ export function Footer() {
   return (
     <footer className="theme-human-evolution">
       <div className="surface-inverse surface-deep border-t border-signature/25">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 py-14 lg:py-20">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 py-12 lg:py-16">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-12 items-start gap-10 lg:gap-12">
             {/* Brand */}
             <div className="sm:col-span-2 lg:col-span-4">
               <Link
                 href="/"
-                className="inline-flex mb-6 rounded-2xl bg-(--brand-ivory) p-2 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+                className="isolate inline-flex mb-5 rounded-xl bg-(--brand-ivory) transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
               >
-                {/* Logo secundario para desktop */}
-                <Image
-                  src="/images/logo-secundario.png"
-                  alt="Johana Ríos - Liderazgo, Coaching, Calidad"
-                  width={140}
-                  height={70}
-                  className="logo-blend hidden sm:block h-28 w-auto object-contain"
-                />
+                {/* Logo secundario para desktop: the mark fills ~69%x46% of its square canvas, so it is cropped to its visible area. */}
+                <span className="relative hidden sm:block h-24 w-40 overflow-hidden rounded-xl">
+                  <Image
+                    src="/images/logo-secundario.png"
+                    alt="Johana Ríos - Liderazgo, Coaching, Calidad"
+                    width={190}
+                    height={190}
+                    className="logo-blend absolute left-1/2 top-1/2 h-[190px] w-[190px] max-w-none -translate-x-1/2 -translate-y-1/2"
+                  />
+                </span>
                 {/* Isotipo para mobile */}
-                <Image
-                  src="/images/logo-isotipo.png"
-                  alt="Johana Ríos"
-                  width={48}
-                  height={48}
-                  className="logo-blend sm:hidden h-16 w-16 object-contain"
-                />
+                <span className="relative block sm:hidden h-14 w-14 overflow-hidden rounded-xl">
+                  <Image
+                    src="/images/logo-isotipo.png"
+                    alt="Johana Ríos"
+                    width={66}
+                    height={66}
+                    className="logo-blend absolute left-1/2 top-1/2 h-[66px] w-[66px] max-w-none -translate-x-1/2 -translate-y-1/2"
+                  />
+                </span>
               </Link>
               <p className="font-display text-lg font-light text-foreground/90 leading-relaxed max-w-xs text-pretty">
                 Acompaño procesos de cambio personal, profesional y organizacional 
@@ -128,7 +132,7 @@ export function Footer() {
           </div>
 
           {/* Bottom */}
-          <div className="mt-14 pt-8 border-t border-border">
+          <div className="mt-12 pt-7 border-t border-border">
             <p className="text-center text-sm text-muted-foreground">
               © {new Date().getFullYear()} Johana Ríos. Todos los derechos reservados.
             </p>
