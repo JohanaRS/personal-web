@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
-import Image from "next/image"
+import { BrandLogo } from "@/components/brand-logo"
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Menu, X, ChevronDown, Calendar } from "lucide-react"
@@ -23,7 +23,7 @@ const resourceItems = [
   { label: "PAUSA: IA con criterio", href: "/recursos/pausa" },
 ]
 
-export function Header() {
+export function Header({ editorial = false }: { editorial?: boolean }) {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
@@ -69,7 +69,7 @@ export function Header() {
 
   return (
     <header
-      className={`theme-human-evolution fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`theme-human-evolution ${editorial ? "he-editorial " : ""}fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
           ? "bg-background/95 backdrop-blur-md border-b border-border shadow-[0_8px_24px_-18px_color-mix(in_oklab,var(--brand-primary)_45%,transparent)]"
           : "bg-background border-b border-transparent"
@@ -78,36 +78,20 @@ export function Header() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between lg:h-20">
           {/* Logo */}
-          <Link href="/" className="flex shrink-0 items-center transition-opacity duration-300 hover:opacity-85">
-            {/* Logo principal para desktop: the asset's mark fills ~87%x57% of its square canvas, so it is cropped to its visible area. */}
-            <span className="relative hidden lg:block h-12 w-20 overflow-hidden">
-              <Image
-                src="/images/logo-principal.png"
-                alt="Johana Ríos - Liderazgo, Coaching, Calidad"
-                width={88}
-                height={88}
-                className="logo-blend absolute left-1/2 top-1/2 h-[88px] w-[88px] max-w-none -translate-x-1/2 -translate-y-1/2"
-                priority
-              />
-            </span>
-            {/* Isotipo para tablet y mobile */}
-            <span className="relative block lg:hidden h-10 w-10 overflow-hidden">
-              <Image
-                src="/images/logo-isotipo.png"
-                alt="Johana Ríos"
-                width={52}
-                height={52}
-                className="logo-blend absolute left-1/2 top-1/2 h-[52px] w-[52px] max-w-none -translate-x-1/2 -translate-y-1/2"
-                priority
-              />
-            </span>
+          <Link
+            href="/"
+            aria-label="Johana Ríos, ir al inicio"
+            className="flex shrink-0 items-center rounded-md transition-opacity duration-300 hover:opacity-85 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          >
+            <BrandLogo variant="desktop" />
+            <BrandLogo variant="mobile" />
           </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex lg:items-center lg:gap-1">
             <Link
               href="/"
-              className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-md group ${
+              className={`relative px-4 py-2 text-[15px] font-medium transition-all duration-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 group ${
                 isActive("/") && pathname === "/" ? "text-primary" : "text-foreground/80 hover:text-primary"
               }`}
             >
@@ -119,7 +103,7 @@ export function Header() {
 
             <Link
               href="/sobre-mi"
-              className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-md group ${
+              className={`relative px-4 py-2 text-[15px] font-medium transition-all duration-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 group ${
                 isActive("/sobre-mi") ? "text-primary" : "text-foreground/80 hover:text-primary"
               }`}
             >
@@ -138,8 +122,9 @@ export function Header() {
             >
               <button
                 type="button"
+                aria-expanded={servicesOpen}
                 onClick={() => setServicesOpen(!servicesOpen)}
-                className={`inline-flex items-center gap-1 px-4 py-2 text-sm font-medium transition-all duration-300 rounded-md ${
+                className={`inline-flex items-center gap-1 px-4 py-2 text-[15px] font-medium transition-all duration-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
                   isActive("/servicios") ? "text-primary" : "text-foreground/80 hover:text-primary"
                 }`}
               >
@@ -184,7 +169,7 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => setResourcesOpen(!resourcesOpen)}
-                className={`inline-flex items-center gap-1 px-4 py-2 text-sm font-medium transition-all duration-300 rounded-md ${
+                className={`inline-flex items-center gap-1 px-4 py-2 text-[15px] font-medium transition-all duration-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
                   isActive("/recursos") ? "text-primary" : "text-foreground/80 hover:text-primary"
                 }`}
               >
@@ -222,7 +207,7 @@ export function Header() {
             <Link
               href="/growth-os"
               aria-current={isActive("/growth-os") ? "page" : undefined}
-              className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-md group ${
+              className={`relative px-4 py-2 text-[15px] font-medium transition-all duration-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 group ${
                 isActive("/growth-os") ? "text-primary" : "text-foreground/80 hover:text-primary"
               }`}
             >
@@ -234,7 +219,7 @@ export function Header() {
 
             <Link
               href="/contacto"
-              className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-md group ${
+              className={`relative px-4 py-2 text-[15px] font-medium transition-all duration-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 group ${
                 isActive("/contacto") ? "text-primary" : "text-foreground/80 hover:text-primary"
               }`}
             >

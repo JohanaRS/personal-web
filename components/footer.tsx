@@ -1,4 +1,4 @@
-import Image from "next/image"
+import { BrandLogo } from "@/components/brand-logo"
 import Link from "next/link"
 import { Mail, Instagram, MessageCircle } from "lucide-react"
 
@@ -21,40 +21,22 @@ const serviceLinks = [
 const linkClass =
   "text-sm text-foreground/80 hover:text-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
 
-export function Footer() {
+export function Footer({ editorial = false }: { editorial?: boolean }) {
   return (
-    <footer className="theme-human-evolution">
-      <div className="surface-inverse surface-deep border-t border-signature/25">
+    <footer className={editorial ? "theme-human-evolution he-editorial" : "theme-human-evolution"}>
+      <div className="surface-inverse border-t border-signature/25">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 py-12 lg:py-16">
           <div className="grid sm:grid-cols-2 lg:grid-cols-12 items-start gap-10 lg:gap-12">
             {/* Brand */}
             <div className="sm:col-span-2 lg:col-span-4">
               <Link
                 href="/"
-                className="isolate inline-flex mb-5 rounded-xl bg-(--brand-ivory) transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+                aria-label="Johana Ríos, ir al inicio"
+                className="inline-flex mb-6 rounded-md transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
               >
-                {/* Logo secundario para desktop: the mark fills ~69%x46% of its square canvas, so it is cropped to its visible area. */}
-                <span className="relative hidden sm:block h-24 w-40 overflow-hidden rounded-xl">
-                  <Image
-                    src="/images/logo-secundario.png"
-                    alt="Johana Ríos - Liderazgo, Coaching, Calidad"
-                    width={190}
-                    height={190}
-                    className="logo-blend absolute left-1/2 top-1/2 h-[190px] w-[190px] max-w-none -translate-x-1/2 -translate-y-1/2"
-                  />
-                </span>
-                {/* Isotipo para mobile */}
-                <span className="relative block sm:hidden h-14 w-14 overflow-hidden rounded-xl">
-                  <Image
-                    src="/images/logo-isotipo.png"
-                    alt="Johana Ríos"
-                    width={66}
-                    height={66}
-                    className="logo-blend absolute left-1/2 top-1/2 h-[66px] w-[66px] max-w-none -translate-x-1/2 -translate-y-1/2"
-                  />
-                </span>
+                <BrandLogo variant="footer" />
               </Link>
-              <p className="font-display text-lg font-light text-foreground/90 leading-relaxed max-w-xs text-pretty">
+              <p className="font-display text-lg font-normal text-foreground/90 leading-relaxed max-w-xs text-pretty">
                 Acompaño procesos de cambio personal, profesional y organizacional 
                 desde un enfoque humano e integral.
               </p>

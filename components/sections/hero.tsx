@@ -34,7 +34,7 @@ export function Hero() {
 
             {/* Main Headline */}
             <h1
-              className="he-rise font-display text-[clamp(2.5rem,1.2rem+3.6vw,4.75rem)] leading-[1.04] tracking-[-0.025em] font-light text-foreground text-balance mb-6 lg:mb-8"
+              className="he-rise font-display text-hero-title font-normal text-foreground text-balance mb-6 lg:mb-8"
               style={{ ["--he-delay" as string]: "120ms" }}
             >
               Claridad para avanzar,{" "}

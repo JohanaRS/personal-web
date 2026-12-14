@@ -51,8 +51,8 @@ const serviceAccents = [
 export default function Home() {
   return (
     <>
-      <Header />
-      <main className="theme-human-evolution">
+      <Header editorial />
+      <main className="theme-human-evolution he-editorial">
         <Hero />
 
         {/* About Preview */}
@@ -63,7 +63,7 @@ export default function Home() {
                 <span className="text-eyebrow uppercase text-primary">
                   Sobre mí
                 </span>
-                <h2 className="mt-5 text-h1 font-light text-foreground text-balance">
+                <h2 className="mt-5 text-h2 font-normal text-foreground text-balance">
                   Soy Johana Ríos
                 </h2>
                 <div className="mt-8 flex flex-col gap-5 text-body text-muted-foreground max-w-xl">
@@ -71,7 +71,7 @@ export default function Home() {
                     Coach certificada en PNL, con experiencia en liderazgo tech, calidad de software y transformación organizacional.
                   </p>
                   <p>
-                    Creo en un enfoque donde <strong className="font-display italic font-normal text-[1.15em] text-primary">lo humano y los procesos se integran</strong>, donde el bienestar y los resultados no son opuestos.
+                    Creo en un enfoque donde <strong className="font-display italic font-normal text-[1.05em] text-primary">lo humano y los procesos se integran</strong>, donde el bienestar y los resultados no son opuestos.
                   </p>
                 </div>
                 <div className="mt-10">
@@ -86,7 +86,7 @@ export default function Home() {
 
               <div className="lg:col-span-6">
                 <div className="bg-card rounded-2xl border border-primary/10 p-7 sm:p-10 lg:p-12">
-                  <h3 className="text-h3 font-normal italic text-primary mb-6">
+                  <h3 className="text-h3 font-normal text-primary mb-6">
                     Mi enfoque integra
                   </h3>
                   <ul className="flex flex-col border-t border-primary/15">
@@ -112,16 +112,14 @@ export default function Home() {
         {/* Featured Services */}
         <section className="py-section-sm lg:py-section bg-card">
           <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12 lg:mb-16">
-              <div>
-                <span className="text-eyebrow uppercase text-primary">
-                  Servicios
-                </span>
-                <h2 className="mt-5 text-h1 font-light text-foreground text-balance">
-                  Formas de acompañarte
-                </h2>
-              </div>
-              <p className="text-body text-muted-foreground max-w-sm lg:text-right text-pretty">
+            <div className="mb-12 lg:mb-16">
+              <span className="text-eyebrow uppercase text-primary">
+                Servicios
+              </span>
+              <h2 className="mt-5 text-h2 font-normal text-foreground text-balance">
+                Formas de acompañarte
+              </h2>
+              <p className="mt-3 max-w-measure text-body text-muted-foreground text-pretty">
                 Cada persona, equipo u organización tiene necesidades únicas.
               </p>
             </div>
@@ -190,7 +188,7 @@ export default function Home() {
             <EvolutionLines className="absolute right-0 top-0 h-full w-auto -scale-x-100 text-signature opacity-20" />
           </div>
           <div className="mx-auto max-w-4xl px-5 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-display font-light text-foreground mb-8 text-balance">
+            <h2 className="text-display font-normal text-foreground mb-8 text-balance">
               {"¿Listo/a para dar el "}
               <span className="italic font-normal text-primary">primer paso</span>
               {"?"}
@@ -222,7 +220,7 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer editorial />
     </>
   )
 }
