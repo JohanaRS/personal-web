@@ -56,10 +56,10 @@ const forWhom = [
 export default function CoachingEjecutivoPage() {
   return (
     <>
-      <Header />
-      <main className="pt-16 lg:pt-20">
+      <Header editorial />
+      <main className="theme-human-evolution he-editorial he-interior he-service he-executive">
         {/* Hero */}
-        <section className="py-16 lg:py-24 bg-gradient-to-b from-secondary/30 to-background">
+        <section className="surface-inverse">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto text-center">
               <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-6">
@@ -217,7 +217,7 @@ export default function CoachingEjecutivoPage() {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer editorial />
     </>
   )
 }

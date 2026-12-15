@@ -54,9 +54,9 @@ export function Contact() {
   return (
     <section className="py-16 lg:py-24 bg-card">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
+        <div className="mx-auto grid max-w-6xl items-start gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-10">
           {/* Contact Form */}
-          <div className="bg-background rounded-2xl p-8 lg:p-10 border border-border transition-all duration-300 hover:shadow-lg order-2 lg:order-1">
+          <div className="order-2 min-w-0 rounded-2xl border border-border bg-background p-5 sm:p-8 lg:order-1 lg:p-10">
             <h3 className="text-xl font-semibold text-foreground mb-2">
               Contactame
             </h3>
@@ -98,7 +98,7 @@ export function Contact() {
                 </Button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label
@@ -186,7 +186,7 @@ export function Contact() {
                 </div>
 
                 {error && (
-                  <p className="text-sm text-red-500 bg-red-50 px-4 py-2 rounded-lg">
+                  <p className="he-form-error text-sm px-4 py-2 rounded-lg">
                     {error}
                   </p>
                 )}
@@ -279,7 +279,7 @@ export function Contact() {
             </div>
 
             {/* Main CTA */}
-            <div className="bg-primary/5 rounded-xl p-6 border border-primary/20 text-center">
+            <div className="surface-inverse rounded-2xl p-6 text-center">
               <p className="text-foreground font-medium mb-4">
                 ¿Preferís una llamada directa?
               </p>

@@ -1,12 +1,33 @@
 import React from "react"
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Inter, Fraunces, Newsreader, Manrope } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
 const inter = Inter({ 
   subsets: ["latin"],
   variable: '--font-inter',
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: '--font-fraunces',
+  display: 'swap',
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  variable: '--font-newsreader',
+  weight: ['400', '500'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: '--font-manrope',
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -16,9 +37,14 @@ export const metadata: Metadata = {
   authors: [{ name: 'Johana Ríos' }],
   metadataBase: new URL('https://johanarios.com'),
   icons: {
-    icon: '/images/logo-isotipo.png',
-    shortcut: '/images/logo-isotipo.png',
-    apple: '/images/logo-isotipo.png',
+    icon: [
+      { url: '/brand/favicon-32.png', sizes: '32x32', type: 'image/png', media: '(prefers-color-scheme: light)' },
+      { url: '/brand/favicon-dark-32.png', sizes: '32x32', type: 'image/png', media: '(prefers-color-scheme: dark)' },
+      { url: '/brand/favicon-48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/brand/favicon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    shortcut: '/brand/favicon-32.png',
+    apple: { url: '/brand/apple-touch-icon.png', sizes: '180x180' },
   },
   openGraph: {
     title: 'Johana Ríos | Coaching, Liderazgo y Mejora Continua',
@@ -47,8 +73,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" className="scroll-smooth">
-      <body className={`${inter.variable} font-sans antialiased`} suppressHydrationWarning>
+    <html lang="es" className="scroll-smooth bg-background">
+      <body className={`${inter.variable} ${fraunces.variable} ${newsreader.variable} ${manrope.variable} font-sans antialiased`} suppressHydrationWarning>
         {children}
         <Analytics />
       </body>
