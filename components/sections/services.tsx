@@ -101,14 +101,14 @@ export function Services() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         {/* Services Grid - 5 cards */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6 lg:[&>*]:col-span-2 lg:[&>*:nth-child(-n+2)]:col-span-3">
           {services.map((service) => (
             <div
               key={service.title}
-              className="relative rounded-2xl p-6 lg:p-8 border transition-all duration-300 group bg-card border-border hover:border-primary hover:shadow-xl hover:-translate-y-2 hover:bg-primary/5 flex flex-col"
+              className="he-listing-card he-service-card group flex min-w-0 flex-col rounded-2xl border p-6 sm:p-7 lg:p-9"
             >
-              <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 bg-primary/10 group-hover:bg-primary/20 group-hover:scale-110">
-                <service.icon className="w-6 h-6 transition-transform duration-300 text-primary group-hover:scale-110" />
+              <div className="he-service-icon mb-5 flex size-11 items-center justify-center rounded-full">
+                <service.icon className="size-5" />
               </div>
 
               <p className="text-sm font-medium mb-2 text-muted-foreground group-hover:text-primary transition-colors duration-300">

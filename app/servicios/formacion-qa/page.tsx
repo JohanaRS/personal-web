@@ -102,8 +102,8 @@ const differentials = [
 export default function FormacionQAPage() {
   return (
     <>
-      <Header />
-      <main className="theme-human-evolution pt-16 lg:pt-20">
+      <Header editorial />
+      <main className="theme-human-evolution he-editorial he-interior he-service he-qa">
         {/* Hero */}
         <section className="py-16 lg:py-24 bg-gradient-to-b from-secondary/30 to-background">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -292,7 +292,7 @@ export default function FormacionQAPage() {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer editorial />
     </>
   )
 }

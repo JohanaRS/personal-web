@@ -22,16 +22,16 @@ export function About() {
           <div className="flex justify-center lg:justify-start order-1 lg:order-1">
             <div className="relative">
               {/* Decorative ring */}
-              <div className="absolute -inset-3 border-2 border-primary/20 rounded-2xl" />
+              <div className="he-portrait pointer-events-none absolute -inset-2 border border-primary/30" />
               
               {/* Image container */}
-              <div className="relative rounded-2xl overflow-hidden shadow-xl">
+              <div className="relative">
                 <Image
                   src="/images/johana-about.jpg"
                   alt="Johana Ríos, coach certificada y facilitadora de procesos de cambio"
                   width={450}
                   height={550}
-                  className="object-cover object-top w-72 h-80 sm:w-80 sm:h-96 lg:w-[380px] lg:h-[480px]"
+                  className="block h-auto w-72 max-w-full object-contain sm:w-80 lg:w-96"
                 />
               </div>
             </div>

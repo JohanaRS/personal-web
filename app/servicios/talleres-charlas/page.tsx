@@ -1,6 +1,7 @@
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Workshops } from "@/components/sections/workshops"
+import { EvolutionLines } from "@/components/sections/evolution-lines"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Calendar, UsersRound, Sparkles, CheckCircle2, Quote, Lightbulb, Cog, Users, Brain, Shield, Target } from "lucide-react"
 import Link from "next/link"
@@ -56,10 +57,11 @@ const formats = [
 export default function TalleresCharlasPage() {
   return (
     <>
-      <Header />
-      <main className="theme-human-evolution pt-16 lg:pt-20">
+      <Header editorial />
+      <main className="theme-human-evolution he-editorial he-interior he-service he-workshops">
         {/* Hero */}
-        <section className="py-16 lg:py-24 bg-gradient-to-b from-secondary/30 to-background">
+        <section>
+          <EvolutionLines className="pointer-events-none absolute right-0 top-0 -z-10 h-full w-auto text-warm opacity-30" />
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto text-center">
               <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-6">
@@ -203,7 +205,7 @@ export default function TalleresCharlasPage() {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer editorial />
     </>
   )
 }

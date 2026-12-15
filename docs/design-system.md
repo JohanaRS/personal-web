@@ -58,7 +58,7 @@ Los tokens se definen dentro del scope `.theme-human-evolution` (ver §6). `:roo
 | `--accent` | `#85CED1` Aqua | Solo como superficie |
 | `--accent-foreground` | `#203C3D` | |
 | `--border` | `color-mix(in oklab, #203C3D 16%, #F5F1E8)` | |
-| `--input` | `color-mix(in oklab, #203C3D 24%, #F5F1E8)` | |
+| `--input` | `color-mix(in oklab, #203C3D 55%, #F5F1E8)` | Contornos de controles |
 | `--ring` | `#203C3D` | Aqua no alcanza 3:1 sobre Ivory |
 | `--signature` | `#85CED1` | Token nuevo: firma Aqua |
 | `--warm` | `#B8715D` | Token nuevo: acento Terracotta |
@@ -85,11 +85,9 @@ Los tokens `--chart-*`, `--clay`, `--sidebar-*` y todo el bloque `.pausa-theme` 
 
 ## 4. Tipografía
 
-- **Fraunces** (`--font-fraunces`, clase `font-display`) para titulares h1–h3 y acentos editoriales en itálica. Usa optical sizing automático y tracking de −0.015 em a −0.025 em en tamaños display.
-- **Inter** (`font-sans`) para cuerpo, navegación, controles y eyebrows (mayúsculas con tracking de 0.14 em).
-- **Manrope** solo en las herramientas Pausa, como ya está implementado.
-- Escala fluida con `clamp()` para h1 y h2. El cuerpo tiene un mínimo de 16 px y line-height de 1.5–1.6.
-- Las reglas tipográficas globales solo aplican dentro del scope `.theme-human-evolution`.
+- **Newsreader** (`--font-newsreader`, `font-display` bajo `.he-editorial`) para titulares h1–h3 y acentos editoriales. La escala aprobada en portada se reutiliza: display 40–68 px, h2 32–56 px y h3 22–30 px con `clamp()`.
+- **Manrope** (`--font-manrope`) para cuerpo, navegación, controles y etiquetas en `.he-editorial`. Las entradas de texto en Contacto tienen un mínimo de 16 px.
+- Fraunces e Inter se conservan como tipografías heredadas fuera del alcance editorial; las herramientas mantienen sus fuentes y temas existentes.
 
 ## 5. Lenguaje visual
 
@@ -105,9 +103,25 @@ Los tokens `--chart-*`, `--clay`, `--sidebar-*` y todo el bloque `.pausa-theme` 
 
 1. `:root` vuelve a los valores de producción (`main`), así que las herramientas y `/growth-os` heredan exactamente el aspecto actual.
 2. La identidad nueva se aplica con la clase opt-in `.theme-human-evolution` en el `<main>` de las rutas dentro del alcance, más el header y el footer.
-3. Las reglas globales del rediseño (titulares Fraunces, selección, botón pill) se escriben con el prefijo del scope, por ejemplo `.theme-human-evolution [data-slot="button"]`.
-4. El bloque `.pausa-theme` existente queda intacto.
+3. `.he-editorial` es la variante Newsreader/Manrope compartida con la portada. `.he-interior` opta a los patrones de hero, ritmo de secciones, headings, foco y CTA exclusivamente en las nueve rutas interiores. No se aplica a la portada, las herramientas ni Growth OS. El bloque `.pausa-theme` queda intacto.
+4. Las variantes de color de página derivan `--he-page-accent` y `--he-hero-surface` de la paleta. `--he-gutter` y `--he-section-space` coordinan los márgenes laterales y el ritmo vertical.
 
-## 7. Logo
+## 7. Marca compartida
 
-Siempre va sobre superficie clara (header Ivory). Nunca se coloca sobre Deep Ocean ni Aqua, y no se recolorea ni se recorta.
+`Header editorial` y `Footer editorial` reutilizan `BrandLogo`: horizontal oficial sobre Ivory en desktop (desde 1024 px), monograma JR por debajo de ese ancho y horizontal blanco sobre Deep Ocean en el footer. Se preservan las proporciones, los archivos, los favicons y los enlaces originales.
+
+## 8. Patrones de las páginas interiores
+
+| Ruta | Tratamiento visual |
+| --- | --- |
+| `/sobre-mi` | Introducción editorial, marco orgánico alrededor del retrato original, jerarquía narrativa y cierre suave. |
+| `/servicios` | Grilla de dos tarjetas destacadas y tres complementarias en desktop; medallones Sage, Deep Ocean, Aqua, Terracotta y Graphite en el orden aprobado. |
+| `/servicios/coaching-personal` | Warm Ivory y Sage, bloques de lectura y cierre sobre superficie suave. |
+| `/servicios/coaching-ejecutivo` | Hero centrado `surface-inverse`, CTA Aqua y secciones de lectura claras. |
+| `/servicios/consultoria-organizacional` | Hero `surface-inverse` alineado a la izquierda en desktop, acento Aqua y bloques estratégicos diferenciados por superficie. |
+| `/servicios/talleres-charlas` | Tinte Terracotta y reutilización de `EvolutionLines` como decoración, sin modificar el componente de portada. |
+| `/servicios/formacion-qa` | Introducción estructurada con Graphite y superficies neutras de la marca. |
+| `/contacto` | Paneles de formulario y canales, campos con borde `--input`, foco `--ring` y aviso de error tintado con texto Graphite. |
+| `/recursos` | Tarjetas de acceso con `.he-listing-card`, divisores de sección y foco visible; las herramientas no se tematizan con `.he-interior`. |
+
+`Services`, `About`, `Contact` y los bloques de cada detalle conservan su contenido y orden lógico. `.he-listing-card` comparte superficie, curva y estados de foco/hover entre Servicios y Recursos. `Button` conserva sus variantes y destinos; dentro de `.he-interior` admite saltos de línea y tiene una altura mínima de 44 px. Las transiciones y animaciones de los interiores se reducen con `prefers-reduced-motion`.
