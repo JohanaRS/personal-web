@@ -1,7 +1,7 @@
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Calendar, CheckCircle2, User, Heart, Brain, Target, Sparkles, RefreshCw, AlertCircle, Compass, Quote, Clock, MapPin, ShieldCheck, Star, MessageCircle, Ear, HelpCircle, Wrench, Lightbulb, Zap } from "lucide-react"
+import { ArrowRight, Calendar, CheckCircle2, User, Heart, Brain, Target, Sparkles, RefreshCw, AlertCircle, Compass, Quote, Clock, MapPin, ShieldCheck, MessageCircle, Ear, HelpCircle, Wrench, Lightbulb, Zap } from "lucide-react"
 import Link from "next/link"
 import type { Metadata } from "next"
 
@@ -248,18 +248,18 @@ export default function CoachingPersonalPage() {
                 Inversión
               </span>
               <h2 className="mt-4 text-2xl sm:text-3xl font-semibold text-foreground leading-tight text-balance">
-                Precios y planes
+                Valor de la sesión
               </h2>
               <p className="mt-4 text-muted-foreground leading-relaxed">
                 Un marco claro y consciente para sostener tu proceso con presencia y compromiso.
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
-                Los valores expresados están en pesos uruguayos.
+                El valor está expresado en dólares estadounidenses.
               </p>
             </div>
 
             {/* Pricing Cards */}
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 mb-16">
+            <div className="grid sm:grid-cols-2 gap-5 lg:gap-6 max-w-3xl mx-auto mb-16">
               {/* Card 1 - Sesión individual */}
               <div className="bg-card rounded-2xl p-6 border border-border transition-all duration-300 hover:shadow-lg hover:border-primary/20 flex flex-col">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-primary/10 mb-5">
@@ -284,86 +284,18 @@ export default function CoachingPersonalPage() {
                 </ul>
               </div>
 
-              {/* Card 2 - Valor lanzamiento (highlighted) */}
-              <div className="relative bg-primary/5 rounded-2xl p-6 border-2 border-primary transition-all duration-300 hover:shadow-xl flex flex-col">
-                <div className="absolute -top-3 left-6">
-                  <span className="inline-flex items-center gap-1 bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full">
-                    <Sparkles className="w-3 h-3" />
-                    Lanzamiento
-                  </span>
-                </div>
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-primary/10 mb-5 mt-2">
-                  <Sparkles className="w-5 h-5 text-primary" />
-                </div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">
-                  Valor lanzamiento
-                </h3>
-                <div className="mb-4">
-                  <span className="text-3xl font-bold text-foreground">$1000</span>
-                  <span className="text-sm text-muted-foreground ml-1">/ sesión</span>
-                </div>
-                <ul className="flex flex-col gap-2.5 text-sm text-muted-foreground">
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-1.5" />
-                    Aplica para las primeras 2 sesiones
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-1.5" />
-                    Válido para procesos iniciados hasta el 15/03
-                  </li>
-                </ul>
-                <p className="text-xs text-muted-foreground mt-4 pt-4 border-t border-border">
-                  A partir de la tercera sesión, el proceso continúa con el valor regular.
-                </p>
-              </div>
-
-              {/* Card 3 - Valor regular */}
-              <div className="bg-card rounded-2xl p-6 border border-border transition-all duration-300 hover:shadow-lg hover:border-primary/20 flex flex-col">
+              {/* Card 2 - Valor por sesión */}
+              <div className="bg-primary/5 rounded-2xl p-6 border-2 border-primary transition-all duration-300 hover:shadow-xl flex flex-col">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-primary/10 mb-5">
-                  <Star className="w-5 h-5 text-primary" />
+                  <User className="w-5 h-5 text-primary" />
                 </div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">
-                  Valor regular
+                <h3 className="text-lg font-semibold text-foreground mb-4">
+                  Valor por sesión
                 </h3>
-                <div className="mb-4">
-                  <span className="text-3xl font-bold text-foreground">$1500</span>
+                <div className="mt-auto">
+                  <span className="text-3xl font-bold text-foreground">USD 40</span>
                   <span className="text-sm text-muted-foreground ml-1">/ sesión</span>
                 </div>
-                <p className="text-sm text-muted-foreground mt-auto">
-                  Precio por sesión a partir del periodo regular de acompañamiento.
-                </p>
-              </div>
-
-              {/* Card 4 - Proceso inicial (recommended) */}
-              <div className="relative bg-card rounded-2xl p-6 border border-border transition-all duration-300 hover:shadow-lg hover:border-primary/20 flex flex-col">
-                <div className="absolute -top-3 left-6">
-                  <span className="inline-flex items-center gap-1 bg-foreground text-background text-xs font-semibold px-3 py-1 rounded-full">
-                    Recomendado
-                  </span>
-                </div>
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-primary/10 mb-5 mt-2">
-                  <ArrowRight className="w-5 h-5 text-primary" />
-                </div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">
-                  Proceso inicial
-                </h3>
-                <div className="mb-4">
-                  <span className="text-3xl font-bold text-foreground">$5000</span>
-                  <span className="text-sm text-muted-foreground ml-1">/ 4 sesiones</span>
-                </div>
-                <ul className="flex flex-col gap-2.5 text-sm text-muted-foreground">
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-1.5" />
-                    2 sesiones a $1000
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-1.5" />
-                    2 sesiones a $1500
-                  </li>
-                </ul>
-                <p className="text-xs text-muted-foreground mt-4 pt-4 border-t border-border">
-                  Este formato permite explorar, profundizar e integrar lo trabajado en tu vida cotidiana.
-                </p>
               </div>
             </div>
 
