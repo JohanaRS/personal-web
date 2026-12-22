@@ -15,15 +15,8 @@ const variants = {
     sizes: "44px",
     className: "block size-11 object-contain lg:hidden",
   },
-  footer: {
-    src: "/brand/logo-blanco-calidad.png",
-    width: 864,
-    height: 264,
-    sizes: "288px",
-    className: "h-auto w-72 max-w-full object-contain",
-  },
 } as const
 
 export function BrandLogo({ variant }: { variant: keyof typeof variants }) {
-  return <Image {...variants[variant]} alt="" loading={variant === "footer" ? "lazy" : "eager"} />
+  return <Image {...variants[variant]} alt="" loading="eager" />
 }

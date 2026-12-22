@@ -1,396 +1,105 @@
-import { Header } from "@/components/header"
-import { Footer } from "@/components/footer"
-import { Button } from "@/components/ui/button"
-import { ArrowRight, Calendar, CheckCircle2, User, Heart, Brain, Target, Sparkles, RefreshCw, AlertCircle, Compass, Quote, Clock, MapPin, ShieldCheck, MessageCircle, Ear, HelpCircle, Wrench, Lightbulb, Zap } from "lucide-react"
-import Link from "next/link"
 import type { Metadata } from "next"
+import {
+  ClosingCta,
+  Columns,
+  Facts,
+  PageHero,
+  PillLink,
+  Price,
+  Section,
+  SectionTitle,
+  SitePage,
+  Situations,
+  TextLink,
+} from "@/components/site/primitives"
+import { CALENDLY_URL } from "@/components/site/links"
+import { PauseLines } from "@/components/site/pause-lines"
 
 export const metadata: Metadata = {
   title: "Coaching Personal con PNL | Johana Ríos",
-  description: "Un espacio para ordenar lo que te abruma, entender tus patrones internos y avanzar con más claridad, coherencia y acción. Coaching basado en PNL y neurociencia aplicada.",
+  description:
+    "Una pausa para entender cómo pensás, sentís y decidís, cambiar los patrones que te frenan y avanzar hacia tus objetivos. Coaching con herramientas de PNL y neurociencia aplicada.",
 }
 
-const forWhom = [
-  {
-    icon: RefreshCw,
-    title: "Personas en transición",
-    description: "Que están atravesando cambios personales o profesionales importantes.",
-  },
-  {
-    icon: AlertCircle,
-    title: "Quienes sienten bloqueo",
-    description: "Que experimentan confusión, sobrecarga mental o sienten que están estancados.",
-  },
-  {
-    icon: RefreshCw,
-    title: "Quienes repiten patrones",
-    description: "Que reconocen hábitos o dinámicas que ya no les funcionan pero no logran cambiarlas.",
-  },
-  {
-    icon: Compass,
-    title: "Personas decidiendo",
-    description: "Que necesitan tomar decisiones importantes y buscan claridad para elegir.",
-  },
-  {
-    icon: Brain,
-    title: "Quienes trabajan su interior",
-    description: "Que quieren trabajar su diálogo interno, creencias, foco y hábitos.",
-  },
-  {
-    icon: Heart,
-    title: "Quienes buscan bienestar",
-    description: "Que quieren sentirse bien sin perder dirección ni propósito.",
-  },
+const situations = [
+  "Estás atravesando un cambio personal o profesional importante.",
+  "Sentís confusión, sobrecarga mental o estancamiento.",
+  "Repetís hábitos o dinámicas que ya no te funcionan.",
+  "Tenés que decidir algo importante y buscás claridad.",
 ]
 
-const valuePoints = [
-  { icon: Ear, text: "Escucha entrenada" },
-  { icon: HelpCircle, text: "Preguntas que ayudan a ordenar el caos interno" },
-  { icon: Wrench, text: "Herramientas de PNL, neurociencia aplicada y coaching" },
-  { icon: Sparkles, text: "Ejercicios y recomendaciones basadas en neurociencia, adaptadas a cada persona" },
-  { icon: Heart, text: "Contención emocional" },
-  { icon: Lightbulb, text: "Claridad que muchas veces no se logra en soledad" },
-  { icon: Zap, text: "Un cambio de estado interno que impacta decisiones reales" },
-]
-
-const whatWeWork = [
-  "Autoexigencia y diálogo interno",
-  "Creencias limitantes",
-  "Claridad de objetivos",
-  "Toma de decisiones",
-  "Límites personales",
-  "Patrones emocionales",
-  "Valores y prioridades",
-  "Hábitos y coherencia interna",
+const topics = [
+  { title: "Diálogo interno", text: "Autoexigencia, creencias limitantes y patrones emocionales." },
+  { title: "Dirección", text: "Valores, prioridades, objetivos y decisiones." },
+  { title: "Vida cotidiana", text: "Hábitos, límites y coherencia con lo que querés." },
 ]
 
 const process = [
-  {
-    step: 1,
-    title: "Encuentro inicial",
-    description: "Conversamos para conocernos, entender tu momento y definir si este espacio es para vos.",
-  },
-  {
-    step: 2,
-    title: "Definición de objetivo",
-    description: "Clarificamos hacia dónde querés ir y qué querés lograr con el proceso.",
-  },
-  {
-    step: 3,
-    title: "Sesiones de coaching",
-    description: "Trabajamos con herramientas de PNL y neurociencia aplicada en sesiones de 60-90 minutos.",
-  },
-  {
-    step: 4,
-    title: "Integración y acción",
-    description: "Entre sesiones, llevás lo trabajado a tu vida cotidiana con pequeñas acciones concretas.",
-  },
-  {
-    step: 5,
-    title: "Cierre consciente",
-    description: "Cerramos el proceso integrando aprendizajes y celebrando el camino recorrido.",
-  },
+  { title: "Encuentro inicial", text: "Nos conocemos y vemos si este espacio es para vos." },
+  { title: "Objetivo", text: "Definimos hacia dónde querés ir y qué querés lograr." },
+  { title: "Sesiones", text: "Trabajamos con preguntas y herramientas de coaching, PNL y neurociencia aplicada." },
+  { title: "Integración", text: "Llevás lo trabajado a tu vida con acciones concretas y cerramos con lo aprendido." },
 ]
 
 export default function CoachingPersonalPage() {
   return (
-    <>
-      <Header editorial />
-      <main className="theme-human-evolution he-editorial he-interior he-service he-personal">
-        {/* Hero */}
-        <section className="py-16 lg:py-24 bg-gradient-to-b from-secondary/30 to-background">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mx-auto text-center">
-              <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-6">
-                <User className="w-4 h-4" />
-                Para vos
-              </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground leading-tight text-balance">
-                Coaching Personal con PNL
-              </h1>
-              <p className="mt-6 text-lg lg:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-                Un espacio para ordenar lo que te abruma, entender tus patrones internos y avanzar con más claridad, coherencia y acción.
-              </p>
-              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Button asChild size="lg" className="gap-2">
-                  <a
-                    href="https://calendly.com/johanapaolarios/coaching-con-joha"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Calendar className="h-4 w-4" />
-                    Agendar una conversación
-                  </a>
-                </Button>
-                <Button asChild variant="outline" size="lg">
-                  <Link href="/contacto">
-                    Consultar
-                  </Link>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </section>
+    <SitePage>
+      <PageHero
+        kicker="Coaching personal"
+        title={
+          <>
+            <em className="text-warm">Pará.</em> Escuchate. Elegí.
+          </>
+        }
+        lede="Una pausa para entender cómo pensás, sentís y decidís. Desde ahí, cambiás los patrones que te frenan, elegís hacia dónde ir y avanzás hacia tus objetivos, en cualquier área de tu vida."
+        after={<PauseLines className="text-primary/45" />}
+      >
+        <PillLink href={CALENDLY_URL}>Agendar una charla</PillLink>
+        <TextLink href="#valor">Ver el valor de la sesión</TextLink>
+      </PageHero>
 
-        {/* For whom */}
-        <section className="py-16 lg:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 className="text-2xl sm:text-3xl font-semibold text-foreground mb-4">
-                Este servicio es para personas que...
-              </h2>
-            </div>
+      <Section>
+        <Situations title="Puede ser para vos si…" items={situations} />
+      </Section>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {forWhom.map((item) => (
-                <div
-                  key={item.title}
-                  className="bg-card rounded-xl p-6 border border-border transition-all duration-300 hover:shadow-lg hover:border-primary/30"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                    <item.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <h3 className="font-semibold text-foreground mb-2">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground">{item.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+      <Section tone="ocean">
+        <SectionTitle
+          title="Cada persona mira la vida con su propio mapa."
+          sub="Está hecho de experiencias, creencias y hábitos. A veces ese mapa te queda chico. En las sesiones lo exploramos, reconocés los patrones que se repiten y practicás nuevas formas de pensar, sentir y actuar. Así, tus objetivos se convierten en pasos concretos."
+        />
+        <Columns items={topics} />
+      </Section>
 
-        {/* What we work */}
-        <section className="py-16 lg:py-24 bg-card">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-              <div>
-                <h2 className="text-2xl sm:text-3xl font-semibold text-foreground mb-6">
-                  {"¿Qué se trabaja?"}
-                </h2>
-                <div className="grid sm:grid-cols-2 gap-3">
-                  {whatWeWork.map((item) => (
-                    <div key={item} className="flex items-center gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
-                      <span className="text-foreground/80">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+      <Section>
+        <SectionTitle title="Cómo es el proceso" />
+        <Columns items={process} cols={4} numbered />
+      </Section>
 
-              <div className="bg-background rounded-2xl p-8 border border-border">
-                <h3 className="text-lg font-semibold text-foreground mb-6">
-                  Mi enfoque
-                </h3>
-                <div className="space-y-4 text-muted-foreground leading-relaxed">
-                  <p>
-                    Trabajo desde <strong className="text-foreground">coaching con PNL</strong>, <strong className="text-foreground">neurociencia aplicada</strong> y herramientas de reflexión, regulación y acción.
-                  </p>
-                  <p>
-                    Estoy en constante formación y aprendizaje en neurociencia con referentes reconocidos como <strong className="text-foreground">Nazareth Castellanos</strong>, integrando lo último en ciencia del cerebro, cuerpo y comportamiento humano a mi práctica.
-                  </p>
-                  <p className="text-sm border-l-2 border-primary/30 pl-4 italic">
-                    Nota importante: Este espacio no es terapia ni reemplaza procesos psicológicos o médicos. Es un acompañamiento complementario orientado al presente, al futuro y al desarrollo de recursos internos.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+      <Section id="valor" tone="soft">
+        <Price
+          amount="USD 40"
+          unit="por sesión"
+          note="Este espacio no es terapia ni reemplaza procesos psicológicos o médicos. Es un acompañamiento orientado al presente, al futuro y a tus propios recursos."
+        >
+          <h2 className="mb-6 text-h3 font-normal">Qué incluye</h2>
+          <Facts
+            items={[
+              { term: "Encuentro", detail: "Sesión individual de 60 minutos." },
+              { term: "Modalidad", detail: "Online o presencial." },
+              { term: "Después", detail: "Te llevás reflexiones o acciones concretas para tu día a día." },
+              { term: "Cuidado", detail: "Un espacio confidencial y sin juicios." },
+            ]}
+          />
+        </Price>
+      </Section>
 
-        {/* Process */}
-        <section className="py-16 lg:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 className="text-2xl sm:text-3xl font-semibold text-foreground mb-4">
-                {"¿Cómo es el proceso?"}
-              </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                Cada proceso es único, pero estos son los momentos que solemos transitar juntos.
-              </p>
-            </div>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
-              {process.map((item, index) => (
-                <div key={item.step} className="relative">
-                  <div className="bg-card rounded-xl p-6 border border-border h-full">
-                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                      <span className="text-primary font-semibold">{item.step}</span>
-                    </div>
-                    <h3 className="font-semibold text-foreground mb-2">{item.title}</h3>
-                    <p className="text-sm text-muted-foreground">{item.description}</p>
-                  </div>
-                  {index < process.length - 1 && (
-                    <div className="hidden lg:block absolute top-1/2 -right-3 transform -translate-y-1/2">
-                      <ArrowRight className="w-5 h-5 text-muted-foreground/30" />
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Quote */}
-        <section className="py-16 lg:py-20 bg-primary/5">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-            <Quote className="w-10 h-10 text-primary/30 mx-auto mb-6" />
-            <blockquote className="text-xl lg:text-2xl font-medium text-foreground leading-relaxed text-balance">
-              No te doy las respuestas; te ayudo a encontrarlas. No te digo qué hacer; te acompaño a descubrir qué es lo mejor para vos.
-            </blockquote>
-          </div>
-        </section>
-
-        {/* Pricing */}
-        <section className="py-16 lg:py-24 bg-secondary/30">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            {/* Header */}
-            <div className="max-w-3xl mx-auto text-center mb-12">
-              <span className="text-primary font-medium text-sm uppercase tracking-wider">
-                Inversión
-              </span>
-              <h2 className="mt-4 text-2xl sm:text-3xl font-semibold text-foreground leading-tight text-balance">
-                Valor de la sesión
-              </h2>
-              <p className="mt-4 text-muted-foreground leading-relaxed">
-                Un marco claro y consciente para sostener tu proceso con presencia y compromiso.
-              </p>
-              <p className="mt-2 text-sm text-muted-foreground">
-                El valor está expresado en dólares estadounidenses.
-              </p>
-            </div>
-
-            {/* Pricing Cards */}
-            <div className="grid sm:grid-cols-2 gap-5 lg:gap-6 max-w-3xl mx-auto mb-16">
-              {/* Card 1 - Sesión individual */}
-              <div className="bg-card rounded-2xl p-6 border border-border transition-all duration-300 hover:shadow-lg hover:border-primary/20 flex flex-col">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-primary/10 mb-5">
-                  <ShieldCheck className="w-5 h-5 text-primary" />
-                </div>
-                <h3 className="text-lg font-semibold text-foreground mb-4">
-                  Sesión individual 1:1
-                </h3>
-                <ul className="flex flex-col gap-3 text-sm text-muted-foreground mt-auto">
-                  <li className="flex items-center gap-2.5">
-                    <Clock className="w-4 h-4 text-primary shrink-0" />
-                    60 minutos
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <MapPin className="w-4 h-4 text-primary shrink-0" />
-                    Online o presencial
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <ShieldCheck className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                    Espacio confidencial, cuidado y sin juicios
-                  </li>
-                </ul>
-              </div>
-
-              {/* Card 2 - Valor por sesión */}
-              <div className="bg-primary/5 rounded-2xl p-6 border-2 border-primary transition-all duration-300 hover:shadow-xl flex flex-col">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-primary/10 mb-5">
-                  <User className="w-5 h-5 text-primary" />
-                </div>
-                <h3 className="text-lg font-semibold text-foreground mb-4">
-                  Valor por sesión
-                </h3>
-                <div className="mt-auto">
-                  <span className="text-3xl font-bold text-foreground">USD 40</span>
-                  <span className="text-sm text-muted-foreground ml-1">/ sesión</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Block 2 - Transparencia y valor */}
-            <div className="max-w-4xl mx-auto">
-              <div className="bg-card rounded-2xl p-8 lg:p-12 border border-border transition-all duration-300 hover:shadow-lg hover:border-primary/20">
-                <h3 className="text-2xl font-semibold text-foreground mb-8 text-center lg:text-left">
-                  Sobre el valor de una sesión
-                </h3>
-
-                {/* Quote */}
-                <blockquote className="text-lg text-foreground font-medium leading-relaxed mb-8 pl-4 border-l-2 border-primary">
-                  No cobro por hablar una hora.
-                  <br />
-                  Cobro por el espacio que sostengo en cada sesión.
-                </blockquote>
-
-                {/* Value points */}
-                <div className="grid sm:grid-cols-2 gap-3 mb-8">
-                  {valuePoints.map((point) => (
-                    <div
-                      key={point.text}
-                      className="flex items-start gap-3 text-sm text-muted-foreground"
-                    >
-                      <point.icon className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                      {point.text}
-                    </div>
-                  ))}
-                </div>
-
-                {/* Intermediate paragraphs */}
-                <div className="flex flex-col gap-4 mb-8">
-                  <p className="text-muted-foreground leading-relaxed text-sm">
-                    Los ejercicios, reflexiones y propuestas que surgen en sesión no son aleatorios. Se apoyan en principios de neurociencia aplicada al comportamiento, la atención, la regulación emocional y la toma de decisiones, siempre adaptados a tu contexto y momento vital.
-                  </p>
-                  <p className="text-muted-foreground leading-relaxed text-sm">
-                    Cada persona se va de la sesión con reflexiones, ideas o puntos de acción concretos para integrar lo trabajado en su vida cotidiana, respetando su ritmo y su proceso.
-                  </p>
-                  <p className="text-muted-foreground leading-relaxed text-sm">
-                    Este espacio no es común, ni improvisado, ni automático. Es el resultado de formación, práctica, observación y análisis cuidadoso de cada persona, cada contexto y cada proceso.
-                  </p>
-                </div>
-
-                {/* Highlighted personal phrases */}
-                <div className="flex flex-col gap-4">
-                  {[
-                    "Este es el valor de un espacio profesional, cuidado y transformador.",
-                    "Este precio sostiene mi energía y la calidad del acompañamiento.",
-                  ].map((phrase) => (
-                    <div
-                      key={phrase}
-                      className="bg-primary/5 rounded-xl px-5 py-4 border border-primary/15"
-                    >
-                      <p className="text-sm font-medium text-foreground leading-relaxed">
-                        {phrase}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="py-20 lg:py-24">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-2xl sm:text-3xl font-semibold text-foreground mb-4 text-balance">
-              {"¿Listo/a para dar el primer paso?"}
-            </h2>
-            <p className="text-muted-foreground leading-relaxed mb-8 max-w-2xl mx-auto">
-              Agendá una conversación sin compromiso. Es un primer encuentro para conocernos, entender tu momento y ver si este espacio es para vos.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button asChild size="lg" className="gap-2">
-                <a
-                  href="https://calendly.com/johanapaolarios/coaching-con-joha"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Calendar className="h-4 w-4" />
-                  Agendar una conversación
-                </a>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="gap-2">
-                <Link href="/servicios">
-                  <ArrowRight className="h-4 w-4" />
-                  Ver otros servicios
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer editorial />
-    </>
+      <ClosingCta
+        title="Empecemos con una charla."
+        text="Es un primer encuentro sin compromiso, para conocernos y entender tu momento."
+      >
+        <PillLink href={CALENDLY_URL}>Agendar una charla</PillLink>
+        <TextLink href="/contacto">Prefiero escribirte</TextLink>
+      </ClosingCta>
+    </SitePage>
   )
 }

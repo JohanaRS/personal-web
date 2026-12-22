@@ -31,8 +31,8 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: 'Johana Ríos | Liderar, comunicar y mejorar sin romperte en el intento',
-  description: 'Acompaño procesos de cambio personal, profesional y organizacional. Liderazgo consciente, coaching basado en neurociencia, comunicación efectiva y cultura de calidad.',
+  title: 'Johana Ríos | La claridad empieza con una pausa',
+  description: 'Pausas estratégicas para mirar con consciencia cómo estás, qué necesitás y qué querés. Coaching personal y ejecutivo, consultoría y talleres con Johana Ríos.',
   keywords: ['coaching', 'liderazgo', 'mejora continua', 'desarrollo personal', 'coaching organizacional', 'neurociencia', 'comunicación efectiva'],
   authors: [{ name: 'Johana Ríos' }],
   metadataBase: new URL('https://johanarios.com'),
@@ -47,22 +47,22 @@ export const metadata: Metadata = {
     apple: { url: '/brand/apple-touch-icon.png', sizes: '180x180' },
   },
   openGraph: {
-    title: 'Johana Ríos | Coaching, Liderazgo y Mejora Continua',
-    description: 'Acompaño procesos de cambio personal, profesional y organizacional desde un enfoque humano e integral.',
+    title: 'Johana Ríos | La claridad empieza con una pausa',
+    description: 'Coaching personal y ejecutivo, consultoría y talleres para personas, líderes y equipos.',
     type: 'website',
     url: 'https://johanarios.com',
     siteName: 'Johana Ríos',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Johana Ríos | Coaching, Liderazgo y Mejora Continua',
-    description: 'Acompaño procesos de cambio personal, profesional y organizacional desde un enfoque humano e integral.',
+    title: 'Johana Ríos | La claridad empieza con una pausa',
+    description: 'Coaching personal y ejecutivo, consultoría y talleres para personas, líderes y equipos.',
   },
   generator: 'v0.app'
 }
 
 export const viewport: Viewport = {
-  themeColor: '#6b7b4c',
+  themeColor: '#f5f1e8',
   width: 'device-width',
   initialScale: 1,
 }

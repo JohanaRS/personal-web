@@ -1,5 +1,6 @@
 "use client"
 
+import { Button } from "@/components/ui/button"
 import { useState, useEffect, useCallback } from "react"
 import { AssessmentWizard } from "./assessment-wizard"
 import { ResultsView } from "./results-view"
@@ -212,13 +213,9 @@ function IntroView({ onStart }: { onStart: () => void }) {
         Tiempo estimado: 15 - 25 minutos. Tu progreso se guarda automáticamente.
       </p>
 
-      <button
-        type="button"
-        onClick={onStart}
-        className="inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-all duration-500 ease-out h-12 px-8 bg-gradient-to-br from-primary via-primary to-[oklch(0.35_0.06_125)] text-primary-foreground hover:from-[oklch(0.35_0.06_125)] hover:via-primary hover:to-[oklch(0.55_0.10_125)] hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(85,107,47,0.4)] active:scale-[0.98] cursor-pointer"
-      >
+      <Button type="button" size="lg" onClick={onStart} className="h-12 px-7 text-base">
         Hacer mi Rueda de la Vida
-      </button>
+      </Button>
     </div>
   )
 }

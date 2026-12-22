@@ -127,3 +127,17 @@ La web sirve versiones livianas de los maestros (`logo-horizontal-558.png`, `mon
 | `/recursos` | Tarjetas de acceso con `.he-listing-card`, divisores de sección y foco visible; las herramientas no se tematizan con `.he-interior`. |
 
 `Services`, `About`, `Contact` y los bloques de cada detalle conservan su contenido y orden lógico. `.he-listing-card` comparte superficie, curva y estados de foco/hover entre Servicios y Recursos. `Button` conserva sus variantes y destinos; dentro de `.he-interior` admite saltos de línea y tiene una altura mínima de 44 px. Las transiciones y animaciones de los interiores se reducen con `prefers-reduced-motion`.
+
+## Componentes del sitio (rediseño 2027)
+
+Las páginas se arman con `components/site/`:
+
+| Componente | Uso |
+| --- | --- |
+| `PageHero` | Portada de cada página. Una idea, una bajada y hasta dos acciones |
+| `Section` | Bloque con tono `ivory`, `soft`, `warm` u `ocean` |
+| `Situations`, `Columns`, `Facts`, `LinkRows`, `Disclosure`, `Price` | Contenido sin tarjetas repetidas, separado por líneas finas |
+| `ClosingCta` | Invitación final. Es el único bloque aqua grande de la página |
+| `PauseLines` | Líneas de la marca: enredo, pausa y orden. Como máximo una vez por página |
+
+Los subtítulos van siempre debajo del título, nunca al costado.

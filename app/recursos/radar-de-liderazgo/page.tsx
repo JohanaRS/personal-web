@@ -15,7 +15,7 @@ export default function RadarDeLiderazgoPage() {
       <div className="print:hidden">
         <Header />
       </div>
-      <main className="min-h-screen bg-background pt-16 lg:pt-20 print:pt-0">
+      <main className="theme-human-evolution he-editorial he-tool min-h-screen pt-16 lg:pt-20 print:pt-0">
         <LeadershipRadar />
       </main>
       <div className="print:hidden">

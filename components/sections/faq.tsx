@@ -14,9 +14,9 @@ const faqs = [
       "No. El coaching no es terapia, no diagnostica y no reemplaza procesos psicológicos, médicos o psiquiátricos. Es un espacio de acompañamiento orientado al presente, al futuro, al desarrollo de recursos internos, claridad y acción.",
   },
   {
-    question: "¿Qué es el coaching con PNL?",
+    question: "¿Qué es la PNL?",
     answer:
-      "Es un proceso que trabaja sobre la forma en que interpretamos la realidad, nos comunicamos con nosotros mismos y tomamos decisiones. A través de preguntas, herramientas y reflexión, buscamos ampliar la conciencia y generar nuevas posibilidades de acción.",
+      "La Programación Neurolingüística trabaja sobre la forma en que interpretamos la realidad, nos comunicamos y tomamos decisiones. En coaching la uso con preguntas y ejercicios, para ampliar la mirada y generar nuevas posibilidades de acción.",
   },
   {
     question: "¿Cuánto dura un proceso?",
@@ -26,7 +26,7 @@ const faqs = [
   {
     question: "¿Las sesiones son online o presenciales?",
     answer:
-      "Pueden ser online y/o presenciales según disponibilidad y contexto.",
+      "Pueden ser online o presenciales, según disponibilidad y contexto.",
   },
   {
     question: "¿Para quién es este espacio?",
@@ -42,42 +42,19 @@ const faqs = [
 
 export function FAQ() {
   return (
-    <section className="py-section-sm lg:py-section bg-background">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 grid lg:grid-cols-12 items-start gap-8 lg:gap-12">
-        {/* Header */}
-        <div className="lg:col-span-4">
-          <div className="lg:pt-6">
-            <span className="text-eyebrow uppercase text-primary">
-              Dudas
-            </span>
-            <h2 className="mt-5 text-h2 font-normal text-foreground text-balance">
-              Preguntas frecuentes
-            </h2>
-            <p className="mt-5 text-body text-muted-foreground max-w-sm text-pretty">
-              Respuestas a las consultas más comunes antes de empezar.
-            </p>
-            <span className="mt-8 block h-px w-16 bg-warm" aria-hidden="true" />
-          </div>
-        </div>
-
-        {/* Accordion */}
-        <Accordion type="single" collapsible className="w-full lg:col-span-8 border-t border-primary/20">
+    <section className="bg-card py-16 lg:py-26">
+      <div className="mx-auto grid max-w-[75rem] items-start gap-8 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-20 lg:px-10">
+        <h2 className="text-h2 font-normal text-balance">Preguntas frecuentes</h2>
+        <Accordion type="single" collapsible className="w-full border-t border-foreground/25">
           {faqs.map((faq, index) => (
-            <AccordionItem 
-              key={index} 
-              value={`item-${index}`}
-              className="border-b border-primary/20"
-            >
-              <AccordionTrigger className="he-faq-question text-left text-lg sm:text-xl font-medium text-foreground hover:text-primary hover:no-underline py-5 data-[state=open]:text-primary [&>svg]:h-5 [&>svg]:w-5 [&>svg]:text-primary">
+            <AccordionItem key={faq.question} value={`item-${index}`} className="border-b border-foreground/25">
+              <AccordionTrigger className="py-5 text-left font-display text-[1.375rem] leading-snug font-normal text-primary [&>svg]:size-5">
                 {faq.question}
               </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground leading-relaxed text-base sm:text-lg max-w-2xl">
-                {faq.answer}
-              </AccordionContent>
+              <AccordionContent className="max-w-[40em] text-base leading-relaxed">{faq.answer}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
-
       </div>
     </section>
   )

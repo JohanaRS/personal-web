@@ -46,7 +46,7 @@ export function HeroWheel() {
 
     const cx = size / 2
     const cy = size / 2
-    const maxRadius = size / 2 - 36
+    const maxRadius = size / 2 - 62
     const n = SAMPLE_DATA.length
     const angleStep = (2 * Math.PI) / n
     const startAngle = -Math.PI / 2
@@ -106,7 +106,7 @@ export function HeroWheel() {
       else ctx.lineTo(x, y)
     }
     ctx.closePath()
-    ctx.strokeStyle = "oklch(0.45 0.08 125)"
+    ctx.strokeStyle = "#203c3d"
     ctx.lineWidth = 2
     ctx.stroke()
 
@@ -129,8 +129,8 @@ export function HeroWheel() {
     // Labels
     const labelOffset = 15
     ctx.fillStyle = "oklch(0.35 0.02 85)"
-    const fontSize = Math.max(9, size * 0.028)
-    ctx.font = `500 ${fontSize}px Inter, system-ui, sans-serif`
+    const fontSize = Math.max(11, size * 0.034)
+    ctx.font = `500 ${fontSize}px Manrope, system-ui, sans-serif`
     ctx.textBaseline = "middle"
 
     for (let i = 0; i < n; i++) {

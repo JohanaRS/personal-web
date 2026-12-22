@@ -1,11 +1,7 @@
 import type { Metadata } from "next"
-import { Fraunces, Manrope } from "next/font/google"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { PausaEstrategicaTool } from "@/components/pausa-estrategica/pausa-estrategica-tool"
-
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap" })
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" })
 
 const title = "Pausa estratégica | Decidí qué merece tu foco hoy | Johana Ríos"
 const description =
@@ -30,7 +26,7 @@ export default function PausaEstrategicaPage() {
   return (
     <>
       <Header />
-      <main className={`${fraunces.variable} ${manrope.variable} pausa-theme min-h-screen pt-16 lg:pt-20`}>
+      <main className="pausa-theme theme-human-evolution he-editorial he-tool min-h-screen pt-16 lg:pt-20">
         <PausaEstrategicaTool />
       </main>
       <Footer />

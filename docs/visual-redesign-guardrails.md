@@ -244,3 +244,15 @@ Que un archivo quede fuera de la allowlist no garantiza su aislamiento visual. A
 - No corregir deuda técnica ajena al rediseño.
 - No modificar SEO, metadata, tracking, configuraciones, integraciones ni infraestructura.
 - No revertir cambios previos sin aprobación explícita.
+
+## Anexo B. Rediseño 2027 del sitio completo
+
+Decisiones aprobadas por Joha en diciembre de 2026. Donde contradicen a las secciones 1 a 8 o al anexo A, prevalecen estas.
+
+- **Alcance:** todo el sitio público, incluidos los textos, el menú, el pie, `/growth-os` y la presentación de las herramientas.
+- **Mensaje:** la landing habla primero a personas. Eslogan: «La claridad empieza con una pausa». Coaching personal: «Pará. Escuchate. Elegí.» Coaching ejecutivo: «Para autoliderarte y mejorar sin romperte en el intento.»
+- **Precios:** USD 40 por sesión de coaching personal y USD 50 por sesión de coaching ejecutivo. El resto se cotiza.
+- **Tipografías:** Newsreader para títulos y Manrope para cuerpo y controles.
+- **Metadata:** el título y la descripción general siguen al nuevo eslogan. `metadataBase` no cambia.
+- **Herramientas:** cambian colores, tipografía y botones con la clase `.he-tool`. No cambian los cálculos, la persistencia ni los reportes y PDF.
+- **Siguen vigentes:** no incorporar dependencias, no modificar los assets originales de logo y fotos (las páginas usan copias livianas `*-web.jpg`), no tocar integraciones ni configuración.
