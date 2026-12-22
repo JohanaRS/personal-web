@@ -95,7 +95,7 @@ export default function CoachingEjecutivoPage() {
       </Section>
 
       <ClosingCta
-        title="Tu próximo nivel también empieza con una pausa."
+        title="Tu próximo nivel empieza con una pausa."
         text="Conversemos sobre tu momento profesional, sin compromiso."
       >
         <PillLink href={CALENDLY_URL}>Agendar una charla</PillLink>
