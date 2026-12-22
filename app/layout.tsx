@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   description: 'Pausas estratégicas para mirar con consciencia cómo estás, qué necesitás y qué querés. Coaching personal y ejecutivo, consultoría y talleres con Johana Ríos.',
   keywords: ['coaching', 'liderazgo', 'mejora continua', 'desarrollo personal', 'coaching organizacional', 'neurociencia', 'comunicación efectiva'],
   authors: [{ name: 'Johana Ríos' }],
-  metadataBase: new URL('https://johanarios.com'),
+  metadataBase: new URL('https://www.joharios.com'),
   icons: {
     icon: [
       { url: '/brand/favicon-32.png', sizes: '32x32', type: 'image/png', media: '(prefers-color-scheme: light)' },
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     title: 'Johana Ríos | La claridad empieza con una pausa',
     description: 'Coaching personal y ejecutivo, consultoría y talleres para personas, líderes y equipos.',
     type: 'website',
-    url: 'https://johanarios.com',
+    url: 'https://www.joharios.com',
     siteName: 'Johana Ríos',
   },
   twitter: {

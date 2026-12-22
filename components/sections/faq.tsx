@@ -21,7 +21,7 @@ const faqs = [
   {
     question: "¿Cuánto dura un proceso?",
     answer:
-      "Depende del objetivo y del momento de cada persona o equipo. Podemos definirlo en el encuentro inicial.",
+      "En coaching personal recomiendo empezar con un proceso de 6 sesiones de 1 hora. En los demás servicios depende del objetivo, y lo definimos en el encuentro inicial.",
   },
   {
     question: "¿Las sesiones son online o presenciales?",

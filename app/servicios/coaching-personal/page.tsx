@@ -5,7 +5,6 @@ import {
   Facts,
   PageHero,
   PillLink,
-  Price,
   Section,
   SectionTitle,
   SitePage,
@@ -55,7 +54,7 @@ export default function CoachingPersonalPage() {
         after={<PauseLines className="text-primary/45" />}
       >
         <PillLink href={CALENDLY_URL}>Agendar una charla</PillLink>
-        <TextLink href="#valor">Ver el valor de la sesión</TextLink>
+        <TextLink href="#valor">Ver el valor del proceso</TextLink>
       </PageHero>
 
       <Section>
@@ -76,21 +75,44 @@ export default function CoachingPersonalPage() {
       </Section>
 
       <Section id="valor" tone="soft">
-        <Price
-          amount="USD 40"
-          unit="por sesión"
-          note="Este espacio no es terapia ni reemplaza procesos psicológicos o médicos. Es un acompañamiento orientado al presente, al futuro y a tus propios recursos."
-        >
-          <h2 className="mb-6 text-h3 font-normal">Qué incluye</h2>
+        <SectionTitle
+          title="Te recomiendo un proceso, no una sesión suelta."
+          sub="Seis encuentros te dan tiempo para entender qué pasa, probar cambios en tu vida y sostenerlos."
+        />
+        <div className="grid gap-5 lg:grid-cols-[1.2fr_.8fr] lg:gap-6">
+          <div className="surface-inverse flex flex-col items-start rounded-2xl p-7 sm:p-10 lg:p-12">
+            <p className="font-semibold text-signature">Recomendado</p>
+            <h3 className="mt-3 text-[2.125rem] leading-tight font-normal lg:text-[2.5rem]">Proceso de 6 sesiones</h3>
+            <p className="mt-6 font-display text-6xl leading-none tracking-tight lg:text-7xl">USD 216</p>
+            <p className="mt-4 mb-8 text-lg leading-relaxed text-pretty">
+              USD 36 por sesión. Ahorrás USD 24 frente a seis sesiones individuales.
+            </p>
+            <div className="mt-auto">
+              <PillLink href={CALENDLY_URL}>Empezar con una charla</PillLink>
+            </div>
+          </div>
+          <div className="flex flex-col items-start rounded-2xl border border-foreground/30 p-7 sm:p-10 lg:p-12">
+            <h3 className="text-[1.75rem] leading-tight font-normal lg:mt-9 lg:text-[2rem]">Sesión individual</h3>
+            <p className="mt-6 font-display text-5xl leading-none tracking-tight text-primary">USD 40</p>
+            <p className="mt-4 text-lg leading-relaxed text-pretty">
+              Para trabajar un tema puntual o conocer cómo es una sesión.
+            </p>
+          </div>
+        </div>
+        <div className="mt-12 lg:mt-16">
           <Facts
             items={[
-              { term: "Encuentro", detail: "Sesión individual de 60 minutos." },
+              { term: "Encuentro", detail: "Cada sesión es individual y dura 1 hora." },
               { term: "Modalidad", detail: "Online o presencial." },
               { term: "Después", detail: "Te llevás reflexiones o acciones concretas para tu día a día." },
               { term: "Cuidado", detail: "Un espacio confidencial y sin juicios." },
             ]}
           />
-        </Price>
+          <p className="mt-6 max-w-[42em] leading-relaxed text-pretty text-muted-foreground">
+            Este espacio no es terapia ni reemplaza procesos psicológicos o médicos. Es un acompañamiento orientado al
+            presente, al futuro y a tus propios recursos.
+          </p>
+        </div>
       </Section>
 
       <ClosingCta

@@ -251,8 +251,9 @@ Decisiones aprobadas por Joha en diciembre de 2026. Donde contradicen a las secc
 
 - **Alcance:** todo el sitio público, incluidos los textos, el menú, el pie, `/growth-os` y la presentación de las herramientas.
 - **Mensaje:** la landing habla primero a personas. Eslogan: «La claridad empieza con una pausa». Coaching personal: «Pará. Escuchate. Elegí.» Coaching ejecutivo: «Para autoliderarte y mejorar sin romperte en el intento.»
-- **Precios:** USD 40 por sesión de coaching personal y USD 50 por sesión de coaching ejecutivo. El resto se cotiza.
+- **Precios:** en coaching personal se recomienda el proceso de 6 sesiones (USD 216) y también se muestra la sesión individual (USD 40). Coaching ejecutivo y el resto de los servicios se cotizan, sin precio publicado.
+- **Duración:** las sesiones de coaching son de 1 hora.
 - **Tipografías:** Newsreader para títulos y Manrope para cuerpo y controles.
-- **Metadata:** el título y la descripción general siguen al nuevo eslogan. `metadataBase` no cambia.
-- **Herramientas:** cambian colores, tipografía y botones con la clase `.he-tool`. No cambian los cálculos, la persistencia ni los reportes y PDF.
+- **Metadata:** el título y la descripción general siguen al nuevo eslogan. El dominio declarado es `https://www.joharios.com`, también en el PDF del Radar.
+- **Herramientas:** cambian colores, tipografía y botones con la clase `.he-tool`. No cambian los cálculos, la persistencia ni el contenido de los reportes y PDF.
 - **Siguen vigentes:** no incorporar dependencias, no modificar los assets originales de logo y fotos (las páginas usan copias livianas `*-web.jpg`), no tocar integraciones ni configuración.

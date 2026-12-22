@@ -268,31 +268,6 @@ export function Disclosure({ title, text, children }: { title: string; text?: st
   )
 }
 
-export function Price({
-  amount,
-  unit,
-  children,
-  note,
-}: {
-  amount: string
-  unit?: string
-  children: ReactNode
-  note?: ReactNode
-}) {
-  return (
-    <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-start lg:gap-20">
-      <p>
-        <span className="block font-display text-6xl leading-none tracking-tight text-primary lg:text-7xl">{amount}</span>
-        {unit && <span className="mt-3 block text-lg">{unit}</span>}
-      </p>
-      <div>
-        {children}
-        {note && <p className="mt-6 max-w-[42em] leading-relaxed text-muted-foreground text-pretty">{note}</p>}
-      </div>
-    </div>
-  )
-}
-
 /** Único bloque aqua de cada página: la invitación final. */
 export function ClosingCta({ title, text, children }: { title: ReactNode; text: ReactNode; children: ReactNode }) {
   return (

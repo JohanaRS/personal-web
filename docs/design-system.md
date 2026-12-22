@@ -136,7 +136,7 @@ Las páginas se arman con `components/site/`:
 | --- | --- |
 | `PageHero` | Portada de cada página. Una idea, una bajada y hasta dos acciones |
 | `Section` | Bloque con tono `ivory`, `soft`, `warm` u `ocean` |
-| `Situations`, `Columns`, `Facts`, `LinkRows`, `Disclosure`, `Price` | Contenido sin tarjetas repetidas, separado por líneas finas |
+| `Situations`, `Columns`, `Facts`, `LinkRows`, `Disclosure` | Contenido sin tarjetas repetidas, separado por líneas finas |
 | `ClosingCta` | Invitación final. Es el único bloque aqua grande de la página |
 | `PauseLines` | Líneas de la marca: enredo, pausa y orden. Como máximo una vez por página |
 

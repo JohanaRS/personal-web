@@ -4,7 +4,6 @@ import {
   Facts,
   PageHero,
   PillLink,
-  Price,
   Section,
   SectionTitle,
   SitePage,
@@ -49,7 +48,7 @@ export default function CoachingEjecutivoPage() {
         after={<PauseLines className="text-signature/60" />}
       >
         <PillLink href={CALENDLY_URL}>Agendar una charla</PillLink>
-        <TextLink href="#valor">Ver el valor de la sesión</TextLink>
+        <TextLink href="#proceso">Ver cómo es el proceso</TextLink>
       </PageHero>
 
       <Section>
@@ -75,17 +74,24 @@ export default function CoachingEjecutivoPage() {
         </p>
       </Section>
 
-      <Section id="valor" tone="soft">
-        <Price amount="USD 50" unit="por sesión">
-          <h2 className="mb-6 text-h3 font-normal">Cómo es el acompañamiento</h2>
+      <Section id="proceso" tone="soft">
+        <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+          <div>
+            <h2 className="text-h2 font-normal text-balance">Un proceso a tu medida</h2>
+            <p className="mt-4 mb-6 text-lg leading-relaxed text-pretty">
+              Trabajamos en procesos de varias sesiones, para que los cambios lleguen a tu día a día. Contame qué querés
+              lograr y te paso una propuesta.
+            </p>
+            <TextLink href="/contacto">Consultar por un proceso</TextLink>
+          </div>
           <Facts
             items={[
               { term: "Inicio", detail: "Una primera charla para entender tu momento y tus objetivos." },
-              { term: "Sesiones", detail: "Encuentros individuales, online o presenciales." },
-              { term: "Duración", detail: "La definimos al comenzar, según lo que querés lograr." },
+              { term: "Sesiones", detail: "Encuentros individuales de 1 hora, online o presenciales." },
+              { term: "Duración", detail: "Definimos la cantidad de sesiones al comenzar, según lo que querés lograr." },
             ]}
           />
-        </Price>
+        </div>
       </Section>
 
       <ClosingCta
