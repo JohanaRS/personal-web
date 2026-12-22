@@ -2,8 +2,8 @@ import { ACTION_QUESTIONS, LEADER_QUESTIONS, REFLECTION_GROUPS } from "../conten
 import { gapLabel, gapOf, getGaps, getStrengths, groupByDimension, skillLabel } from "../derived"
 import type { RadarState, Skill } from "../types"
 
-const SITE_URL = "https://johanarios.com"
-const SITE_LABEL = "johanarios.com"
+const SITE_URL = "https://www.joharios.com"
+const SITE_LABEL = "joharios.com"
 const EMAIL = "johanapaolarios@gmail.com"
 const INSTAGRAM_LABEL = "@joharios.coach"
 const INSTAGRAM_URL = "https://www.instagram.com/joharios.coach"

@@ -26,7 +26,7 @@ export default function IkigaiProfesionalPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen pt-16 lg:pt-20">
+      <main className="theme-human-evolution he-editorial he-tool min-h-screen pt-16 lg:pt-20">
         <IkigaiTool />
       </main>
       <Footer />

@@ -1,136 +1,50 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Mail, Instagram, MessageCircle } from "lucide-react"
+import { EMAIL, INSTAGRAM_URL, LINKEDIN_URL, WHATSAPP_URL } from "@/components/site/links"
 
-const quickLinks = [
-  { label: "Inicio", href: "/" },
-  { label: "Sobre mí", href: "/sobre-mi" },
-  { label: "Servicios", href: "/servicios" },
-  { label: "Recursos", href: "/recursos" },
-  { label: "Contacto", href: "/contacto" },
-]
-
-const serviceLinks = [
-  { label: "Coaching personal", href: "/servicios/coaching-personal" },
-  { label: "Coaching ejecutivo", href: "/servicios/coaching-ejecutivo" },
-  { label: "Consultoría organizacional", href: "/servicios/consultoria-organizacional" },
-  { label: "Talleres y charlas", href: "/servicios/talleres-charlas" },
-  { label: "Formación QA", href: "/servicios/formacion-qa" },
+const links = [
+  { label: "LinkedIn", href: LINKEDIN_URL },
+  { label: "Instagram", href: INSTAGRAM_URL },
+  { label: "WhatsApp", href: WHATSAPP_URL },
+  { label: "Email", href: `mailto:${EMAIL}` },
 ]
 
 export function Footer() {
   return (
-    <footer className="bg-background border-t border-border">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
-          {/* Brand */}
-          <div className="sm:col-span-2 lg:col-span-1">
-            <Link href="/" className="inline-block mb-5">
-              {/* Logo secundario para desktop */}
-              <Image
-                src="/images/logo-secundario.png"
-                alt="Johana Ríos - Liderazgo, Coaching, Calidad"
-                width={140}
-                height={70}
-                className="hidden sm:block h-14 w-auto object-contain"
-              />
-              {/* Isotipo para mobile */}
-              <Image
-                src="/images/logo-isotipo.png"
-                alt="Johana Ríos"
-                width={48}
-                height={48}
-                className="sm:hidden h-12 w-12 object-contain"
-              />
-            </Link>
-            <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">
-              Acompaño procesos de cambio personal, profesional y organizacional 
-              desde un enfoque humano e integral.
-            </p>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h4 className="font-semibold text-foreground mb-4">
-              Navegación
-            </h4>
-            <ul className="space-y-2">
-              {quickLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
+    <footer className="theme-human-evolution he-editorial">
+      <div className="mx-auto flex max-w-[75rem] flex-col gap-7 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-10">
+        <Link
+          href="/"
+          aria-label="Johana Ríos, ir al inicio"
+          className="w-fit rounded-md transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        >
+          <Image
+            src="/brand/logo-horizontal-558.png"
+            alt=""
+            width={558}
+            height={162}
+            loading="lazy"
+            className="h-auto w-[210px]"
+          />
+        </Link>
+        <div className="flex flex-col gap-3 md:items-end">
+          <ul className="flex flex-wrap gap-x-7 gap-y-1">
+            {links.map((link) => {
+              const external = link.href.startsWith("http")
+              return (
+                <li key={link.label}>
+                  <a
                     href={link.href}
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="inline-block rounded-sm py-1.5 text-[15px] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
                     {link.label}
-                  </Link>
+                  </a>
                 </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h4 className="font-semibold text-foreground mb-4">
-              Servicios
-            </h4>
-            <ul className="space-y-2">
-              {serviceLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h4 className="font-semibold text-foreground mb-4">Contacto</h4>
-            <ul className="space-y-3">
-              <li>
-                <a
-                  href="mailto:johanapaolarios@gmail.com"
-                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
-                >
-                  <Mail className="w-4 h-4" />
-                  johanapaolarios@gmail.com
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.instagram.com/joharios.coach"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
-                >
-                  <Instagram className="w-4 h-4" />
-                  @joharios.coach
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://wa.me/59898493203"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  +598 98 493 203
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Bottom */}
-        <div className="mt-12 pt-8 border-t border-border">
-          <p className="text-center text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Johana Ríos. Todos los derechos reservados.
-          </p>
+              )
+            })}
+          </ul>
+          <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Johana Ríos</p>
         </div>
       </div>
     </footer>

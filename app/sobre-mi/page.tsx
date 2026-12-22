@@ -1,103 +1,141 @@
-import { Header } from "@/components/header"
-import { Footer } from "@/components/footer"
-import { About } from "@/components/sections/about"
-import { Challenges } from "@/components/sections/challenges"
-import { Experience } from "@/components/sections/experience"
-import { Process } from "@/components/sections/process"
-import { Button } from "@/components/ui/button"
-import { ArrowRight, Calendar, ExternalLink, Linkedin } from "lucide-react"
 import type { Metadata } from "next"
+import {
+  ClosingCta,
+  Columns,
+  Container,
+  Facts,
+  LinkRows,
+  PageHero,
+  PillLink,
+  Section,
+  SectionTitle,
+  SitePage,
+  TextLink,
+} from "@/components/site/primitives"
+import { LINKEDIN_URL } from "@/components/site/links"
+import { PauseLines } from "@/components/site/pause-lines"
+import { ArchPortrait, Photo } from "@/components/site/portrait"
 
 export const metadata: Metadata = {
   title: "Sobre mí | Johana Ríos",
-  description: "Conocé mi historia, formación y enfoque. Coach certificada en PNL, especialista en liderazgo, calidad y transformación organizacional.",
+  description:
+    "Conocé mi historia, formación y enfoque. Coach profesional y coach ejecutiva con herramientas de PNL, líder tech especializada en calidad, procesos y transformación organizacional.",
 }
+
+const story = [
+  {
+    title: "La tecnología",
+    text: "Trabajo como manager en una software factory, donde lidero procesos de calidad y la adopción de IA. En este camino descubrí que los resultados dependen de cómo las personas se comunican, cómo viven su trabajo y qué tan congruente es con el resto de su vida.",
+  },
+  {
+    title: "El coaching",
+    text: "Me formé como coach profesional y coach ejecutiva, con herramientas de PNL. Sigo estudiando neurociencia aplicada, liderazgo y desarrollo humano.",
+  },
+  {
+    title: "Hoy, los dos mundos",
+    text: "Acompaño a personas, líderes y equipos a hacer una pausa, ordenar lo que abruma y tomar mejores decisiones.",
+  },
+]
+
+const steps = [
+  { title: "Preguntas que abren", text: "Empiezo por escuchar. Las preguntas ayudan a ver lo que todavía no se ve." },
+  { title: "Estructura y orden", text: "Ordenamos el ruido con una metodología clara, que sostiene sin ser rígida." },
+  { title: "Foco y prioridad", text: "Buscamos qué es importante de verdad. No se trata de hacer más." },
+  { title: "Acción sostenible", text: "Cada sesión termina con pasos concretos, que cuidan tu energía y tu bienestar." },
+]
+
+const communities = [
+  {
+    kicker: "Cofundadora",
+    title: "UruQAy",
+    text: "Comunidad de calidad y testing en Uruguay.",
+    href: "https://uruqay.com/",
+  },
+  {
+    kicker: "Cofundadora",
+    title: "Entre Líderes",
+    text: "Comunidad para líderes que quieren delegar con confianza y usar la IA con criterio.",
+    href: "https://entrelideres.club/",
+  },
+  {
+    kicker: "Colaboradora y mentora",
+    title: "MujeresIT",
+    text: "Comunidad de mujeres en tecnología que trabaja por la equidad de género.",
+    href: "https://mujeresit.com/",
+  },
+]
+
+const background = [
+  { term: "Coaching", detail: "Coach profesional y coach ejecutiva, con herramientas de PNL y neurociencia aplicada." },
+  { term: "Liderazgo tech", detail: "Más de 10 años de experiencia, con foco en calidad, procesos y transformación organizacional." },
+  { term: "Inteligencia artificial", detail: "Experiencia diseñando y liderando su adopción en equipos de tecnología." },
+]
 
 export default function SobreMiPage() {
   return (
-    <>
-      <Header />
-      <main className="pt-16 lg:pt-20">
-        {/* Hero section for this page */}
-        <section className="py-16 lg:py-24 bg-gradient-to-b from-secondary/30 to-background">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mx-auto text-center">
-              <span className="text-primary font-medium text-sm uppercase tracking-wider">
-                Conocé mi historia
-              </span>
-              <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground leading-tight text-balance">
-                Soy Joha, y este es mi camino
-              </h1>
-              <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-                Desde la tecnología y la calidad de software hasta el coaching y la transformación organizacional. Un recorrido que integra lo técnico con lo humano.
-              </p>
-              <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
-                <a 
-                  href="https://medium.com/@johana_rios/storytelling-hola-soy-joha-3a07fb20a504"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-medium transition-colors"
-                >
-                  Leer mi historia completa en Medium
-                  <ExternalLink className="h-4 w-4" />
-                </a>
-                <a 
-                  href="https://www.linkedin.com/in/johana-rios/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-medium transition-colors"
-                >
-                  <Linkedin className="h-4 w-4" />
-                  Conectar en LinkedIn
-                </a>
-              </div>
-            </div>
+    <SitePage>
+      <PageHero
+        kicker="Sobre mí"
+        title="Soy Joha, y este es mi camino."
+        lede="De la tecnología y la calidad de software al coaching y la transformación organizacional. Un recorrido que une lo técnico con lo humano."
+        media={<ArchPortrait photo="about" alt="Johana Ríos con una taza de café y un cuaderno" />}
+      >
+        <PillLink href="https://medium.com/@johana_rios/storytelling-hola-soy-joha-3a07fb20a504">
+          Leer mi historia completa
+        </PillLink>
+        <TextLink href={LINKEDIN_URL}>Conectar en LinkedIn</TextLink>
+      </PageHero>
+
+      <Section tone="soft">
+        <SectionTitle title="Tres momentos" />
+        <Columns items={story} numbered />
+      </Section>
+
+      <section id="como-acompano" className="surface-inverse scroll-mt-16 lg:scroll-mt-20">
+        <Container className="pt-16 pb-10 lg:pt-26 lg:pb-14">
+          <SectionTitle
+            title="Acompaño procesos de cambio, no soluciones mágicas."
+            sub="Mi rol es ayudarte a encontrar tus propias respuestas, no imponerte las mías."
+          />
+          <Columns items={steps} cols={4} />
+        </Container>
+        <PauseLines className="text-signature/60" />
+      </section>
+
+      <Section>
+        <div className="grid items-center gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+          <Photo
+            photo="casa"
+            alt="Johana Ríos en su casa, con una taza y un libro, mientras un gato descansa en la alfombra"
+            className="mx-auto aspect-[9/13] max-w-md object-top"
+          />
+          <div>
+          <blockquote className="font-display text-[1.75rem] leading-snug text-primary text-balance lg:text-4xl">
+            Soy puente entre lo humano y los procesos, entre la emoción y la evidencia, entre el bienestar y los
+            resultados.
+          </blockquote>
+            <h2 className="mt-10 mb-6 text-h3 font-normal">Formación y experiencia</h2>
+            <Facts items={background} />
           </div>
-        </section>
+        </div>
+      </Section>
 
-        {/* 1. Sobre mí - Soy Johana Ríos */}
-        <About />
+      <Section tone="soft">
+        <SectionTitle title="Comunidades de las que soy parte" sub="Creo en aprender y crecer con otras personas." />
+        <LinkRows items={communities} />
+        <p className="mt-8 text-lg leading-relaxed">
+          También doy charlas en eventos y comunidades de tecnología.{" "}
+          <TextLink href="/servicios/talleres-charlas#charlas">Ver charlas</TextLink>
+        </p>
+      </Section>
 
-        {/* 2. Cómo miro los desafíos */}
-        <Challenges />
-
-        {/* 3. Experiencias y saberes */}
-        <Experience />
-
-        {/* 4. Cómo acompaño */}
-        <Process />
-
-        {/* CTA Section */}
-        <section className="py-20 lg:py-24 bg-primary/5">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-2xl sm:text-3xl font-semibold text-foreground mb-4 text-balance">
-              {"¿Te gustaría que conversemos?"}
-            </h2>
-            <p className="text-muted-foreground leading-relaxed mb-8 max-w-2xl mx-auto">
-              Si algo de lo que leíste resonó con vos, podemos tener una primera conversación para conocernos y ver cómo puedo acompañarte.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button asChild size="lg" className="gap-2">
-                <a
-                  href="https://calendly.com/johanapaolarios/coaching-con-joha"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Calendar className="h-4 w-4" />
-                  Agendar conversación
-                </a>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="gap-2">
-                <a href="/servicios">
-                  Ver servicios
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-              </Button>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+      <ClosingCta
+        title="¿Te gustaría que conversemos?"
+        text="Una primera charla para conocernos y ver cómo puedo acompañarte."
+      >
+        <PillLink href="/contacto">Conversemos</PillLink>
+        <TextLink href="/servicios">Ver servicios</TextLink>
+      </ClosingCta>
+    </SitePage>
   )
 }

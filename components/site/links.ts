@@ -1,0 +1,5 @@
+export const CALENDLY_URL = "https://calendly.com/johanapaolarios/coaching-con-joha"
+export const LINKEDIN_URL = "https://www.linkedin.com/in/johana-rios/"
+export const INSTAGRAM_URL = "https://www.instagram.com/joharios.coach"
+export const WHATSAPP_URL = "https://wa.me/59898493203"
+export const EMAIL = "johanapaolarios@gmail.com"

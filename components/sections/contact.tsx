@@ -2,14 +2,26 @@
 
 import { useState, type FormEvent } from "react"
 import { Button } from "@/components/ui/button"
-import { Mail, Instagram, Calendar, Send, MessageCircle, Linkedin } from "lucide-react"
+import { CALENDLY_URL, EMAIL, INSTAGRAM_URL, LINKEDIN_URL, WHATSAPP_URL } from "@/components/site/links"
+
+const channels = [
+  { label: "WhatsApp", value: "+598 98 493 203", href: WHATSAPP_URL },
+  { label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
+  { label: "LinkedIn", value: "johana-rios", href: LINKEDIN_URL },
+  { label: "Instagram", value: "@joharios.coach", href: INSTAGRAM_URL },
+]
+
+const fieldClass =
+  "w-full min-w-0 rounded-lg border border-input bg-background px-4 py-3 text-base text-foreground transition-colors placeholder:text-muted-foreground hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-1 focus:outline-ring"
 
 const contactReasons = [
-  "Coaching individual",
-  "Talleres para equipos",
-  "Consultoría para equipos / cultura de calidad",
-  "Consulta general",
-  "Otro",
+  "Coaching personal",
+  "Coaching ejecutivo",
+  "Consultoría para equipos o empresas",
+  "Charla para un evento o comunidad",
+  "Taller para un equipo",
+  "Formación y mentoring QA",
+  "Otra consulta",
 ]
 
 export function Contact() {
@@ -45,26 +57,55 @@ export function Contact() {
       setIsSubmitted(true)
       setFormData({ name: "", email: "", reason: "", message: "" })
     } catch {
-      setError("Hubo un error al enviar el mensaje. Por favor intenta nuevamente.")
+      setError("Hubo un error al enviar el mensaje. Por favor, intentá de nuevo.")
     } finally {
       setIsSubmitting(false)
     }
   }
 
   return (
-    <section className="py-16 lg:py-24 bg-card">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
-          {/* Contact Form */}
-          <div className="bg-background rounded-2xl p-8 lg:p-10 border border-border transition-all duration-300 hover:shadow-lg order-2 lg:order-1">
-            <h3 className="text-xl font-semibold text-foreground mb-2">
-              Contactame
-            </h3>
-            {!isSubmitted && (
-              <p className="text-muted-foreground mb-8">
-                Contame un poco sobre vos y en qué te gustaría trabajar.
-              </p>
-            )}
+    <section className="pb-16 lg:pb-26">
+      <div className="mx-auto grid max-w-[75rem] items-start gap-6 px-5 sm:px-8 lg:grid-cols-[2fr_3fr] lg:px-10">
+        <div>
+          {/* Agenda */}
+          <div className="surface-inverse rounded-2xl p-7 sm:p-10">
+            <h2 className="text-[2.125rem] leading-tight font-normal">Agendá una charla</h2>
+            <p className="mt-3 mb-7 text-lg leading-relaxed text-pretty">
+              Elegí el día y la hora que te queden mejor.
+            </p>
+            <Button asChild size="lg" className="h-12 px-7 text-base">
+              <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
+                Ver horarios
+                <span className="sr-only"> (se abre en una pestaña nueva)</span>
+              </a>
+            </Button>
+          </div>
+
+          {/* Canales */}
+          <dl className="mt-8">
+            {channels.map((channel) => (
+              <div key={channel.label} className="grid grid-cols-[6.5rem_1fr] gap-4 border-t border-foreground/25 py-3.5">
+                <dt className="font-display text-xl leading-snug text-primary">{channel.label}</dt>
+                <dd className="min-w-0">
+                  <a
+                    href={channel.href}
+                    {...(channel.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="rounded-sm underline decoration-1 underline-offset-4 [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  >
+                    {channel.value}
+                  </a>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        {/* Formulario */}
+        <div className="min-w-0 rounded-2xl border border-foreground/30 p-6 sm:p-10">
+          <h2 className="text-[2.125rem] leading-tight font-normal">Escribime</h2>
+          {!isSubmitted && (
+            <p className="mt-3 mb-7 text-lg leading-relaxed">Contame un poco sobre vos y qué te gustaría trabajar.</p>
+          )}
 
             {isSubmitted ? (
               <div className="text-center py-8">
@@ -83,11 +124,11 @@ export function Contact() {
                     />
                   </svg>
                 </div>
-                <h4 className="text-lg font-semibold text-foreground mb-2">
+                <h3 className="mb-2 text-h3 font-normal">
                   ¡Mensaje enviado!
-                </h4>
+                </h3>
                 <p className="text-muted-foreground">
-                  Gracias por escribirme. Te responderé a la brevedad.
+                  Gracias por escribirme. Te respondo a la brevedad.
                 </p>
                 <Button
                   variant="outline"
@@ -98,7 +139,7 @@ export function Contact() {
                 </Button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label
@@ -115,7 +156,7 @@ export function Contact() {
                       onChange={(e) =>
                         setFormData({ ...formData, name: e.target.value })
                       }
-                      className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300 hover:border-primary/30"
+                      className={fieldClass}
                       placeholder="Tu nombre"
                     />
                   </div>
@@ -134,7 +175,7 @@ export function Contact() {
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
                       }
-                      className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300 hover:border-primary/30"
+                      className={fieldClass}
                       placeholder="tu@email.com"
                     />
                   </div>
@@ -145,7 +186,7 @@ export function Contact() {
                     htmlFor="contact-reason"
                     className="block text-sm font-medium text-foreground mb-2"
                   >
-                    ¿Por qué me buscás?
+                    ¿Sobre qué querés conversar?
                   </label>
                   <select
                     id="contact-reason"
@@ -154,7 +195,7 @@ export function Contact() {
                     onChange={(e) =>
                       setFormData({ ...formData, reason: e.target.value })
                     }
-                    className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300 hover:border-primary/30 cursor-pointer"
+                    className={fieldClass}
                   >
                     <option value="">Seleccioná una opción</option>
                     {contactReasons.map((reason) => (
@@ -180,13 +221,13 @@ export function Contact() {
                     onChange={(e) =>
                       setFormData({ ...formData, message: e.target.value })
                     }
-                    className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300 resize-none hover:border-primary/30"
+                    className={`${fieldClass} resize-y`}
                     placeholder="Contame un poco sobre tu situación actual y en qué te gustaría que te acompañe..."
                   />
                 </div>
 
                 {error && (
-                  <p className="text-sm text-red-500 bg-red-50 px-4 py-2 rounded-lg">
+                  <p className="rounded-lg border border-warm bg-[color-mix(in_oklab,var(--brand-ivory)_80%,var(--brand-warm))] px-4 py-2.5 text-sm" role="alert">
                     {error}
                   </p>
                 )}
@@ -194,115 +235,17 @@ export function Contact() {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full"
+                  className="h-12 w-full text-base sm:w-fit sm:px-8"
                 >
                   {isSubmitting ? (
                     "Enviando..."
                   ) : (
-                    <>
-                      <Send className="mr-2 h-4 w-4" />
-                      Enviar mensaje
-                    </>
+                    "Enviar mensaje"
                   )}
                 </Button>
               </form>
             )}
           </div>
-
-          {/* Contact Options */}
-          <div className="space-y-6 order-1 lg:order-2">
-            <div className="grid gap-4">
-              {/* Email */}
-              <a
-                href="mailto:johanapaolarios@gmail.com"
-                className="group flex items-center gap-4 bg-background rounded-xl p-5 border border-border transition-all duration-300 hover:border-primary/30 hover:shadow-lg hover:-translate-y-1"
-              >
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:bg-primary/20 group-hover:scale-110">
-                  <Mail className="w-5 h-5 text-primary transition-transform duration-300 group-hover:scale-110" />
-                </div>
-                <div>
-                  <p className="font-semibold text-foreground transition-colors duration-300 group-hover:text-primary">Email</p>
-                  <p className="text-sm text-muted-foreground">
-                    johanapaolarios@gmail.com
-                  </p>
-                </div>
-              </a>
-
-              {/* Instagram */}
-              <a
-                href="https://www.instagram.com/joharios.coach"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-4 bg-background rounded-xl p-5 border border-border transition-all duration-300 hover:border-primary/30 hover:shadow-lg hover:-translate-y-1"
-              >
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:bg-primary/20 group-hover:scale-110">
-                  <Instagram className="w-5 h-5 text-primary transition-transform duration-300 group-hover:scale-110" />
-                </div>
-                <div>
-                  <p className="font-semibold text-foreground transition-colors duration-300 group-hover:text-primary">Instagram</p>
-                  <p className="text-sm text-muted-foreground">@joharios.coach</p>
-                </div>
-              </a>
-
-              {/* WhatsApp */}
-              <a
-                href="https://wa.me/59898493203"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-4 bg-background rounded-xl p-5 border border-border transition-all duration-300 hover:border-primary/30 hover:shadow-lg hover:-translate-y-1"
-              >
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:bg-primary/20 group-hover:scale-110">
-                  <MessageCircle className="w-5 h-5 text-primary transition-transform duration-300 group-hover:scale-110" />
-                </div>
-                <div>
-                  <p className="font-semibold text-foreground transition-colors duration-300 group-hover:text-primary">WhatsApp</p>
-                  <p className="text-sm text-muted-foreground">+598 98 493 203</p>
-                </div>
-              </a>
-
-              {/* LinkedIn */}
-              <a
-                href="https://www.linkedin.com/in/johana-rios/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-4 bg-background rounded-xl p-5 border border-border transition-all duration-300 hover:border-primary/30 hover:shadow-lg hover:-translate-y-1"
-              >
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:bg-primary/20 group-hover:scale-110">
-                  <Linkedin className="w-5 h-5 text-primary transition-transform duration-300 group-hover:scale-110" />
-                </div>
-                <div>
-                  <p className="font-semibold text-foreground transition-colors duration-300 group-hover:text-primary">LinkedIn</p>
-                  <p className="text-sm text-muted-foreground">johana-rios</p>
-                </div>
-              </a>
-
-            </div>
-
-            {/* Main CTA */}
-            <div className="bg-primary/5 rounded-xl p-6 border border-primary/20 text-center">
-              <p className="text-foreground font-medium mb-4">
-                ¿Preferís una llamada directa?
-              </p>
-              <Button
-                asChild
-                size="lg"
-                className="w-full sm:w-auto"
-              >
-                <a
-                  href="https://calendly.com/johanapaolarios/coaching-con-joha"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Calendar className="mr-2 h-5 w-5" />
-                  Agendar sesión exploratoria
-                </a>
-              </Button>
-              <p className="mt-3 text-xs text-muted-foreground">
-                Sin compromiso. Es una primera conversación para conocernos.
-              </p>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   )
