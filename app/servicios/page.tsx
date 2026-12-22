@@ -6,7 +6,7 @@ import { PauseLines } from "@/components/site/pause-lines"
 export const metadata: Metadata = {
   title: "Servicios | Johana Ríos",
   description:
-    "Coaching personal, coaching ejecutivo, consultoría organizacional, talleres y formación QA. Descubrí cómo puedo acompañarte.",
+    "Coaching personal, coaching ejecutivo, consultoría organizacional, charlas, talleres y formación QA. Descubrí cómo puedo acompañarte.",
 }
 
 const people = [
@@ -32,9 +32,9 @@ const companies = [
     href: "/servicios/consultoria-organizacional",
   },
   {
-    kicker: "Para equipos",
-    title: "Talleres y charlas",
-    text: "Encuentros prácticos sobre liderazgo, comunicación, calidad e IA.",
+    kicker: "Para eventos y equipos",
+    title: "Charlas y talleres",
+    text: "Charlas para eventos y comunidades, y talleres prácticos sobre liderazgo, comunicación, calidad e IA.",
     href: "/servicios/talleres-charlas",
   },
   {

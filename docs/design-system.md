@@ -140,4 +140,6 @@ Las páginas se arman con `components/site/`:
 | `ClosingCta` | Invitación final. Es el único bloque aqua grande de la página |
 | `PauseLines` | Líneas de la marca: enredo, pausa y orden. Como máximo una vez por página |
 
+Las fotos pasan por `components/site/portrait.tsx`: como máximo dos por página, con ajustes de encuadre, luz y color. No se retocan la cara ni el cuerpo.
+
 Los subtítulos van siempre debajo del título, nunca al costado.

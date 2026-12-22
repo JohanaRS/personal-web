@@ -11,12 +11,21 @@ import {
   TextLink,
 } from "@/components/site/primitives"
 import { CALENDLY_URL } from "@/components/site/links"
+import { Photo } from "@/components/site/portrait"
 
 export const metadata: Metadata = {
-  title: "Talleres y Charlas | Johana Ríos",
+  title: "Charlas y Talleres | Johana Ríos",
   description:
-    "Talleres y charlas para equipos y organizaciones. Liderazgo, comunicación, adopción de IA, cultura de calidad y transformación organizacional.",
+    "Charlas para eventos y comunidades, y talleres para equipos. Liderazgo, comunicación, adopción de IA, cultura de calidad y transformación organizacional.",
 }
+
+const events = [
+  { term: "TestingUY", detail: "Conferencia de testing en Uruguay." },
+  { term: "UruQAy", detail: "Comunidad de calidad y testing que cofundé." },
+  { term: "MITConf", detail: "Conferencia latinoamericana de MujeresIT." },
+  { term: "OWU La Meetup", detail: "Encuentro de la comunidad OWU." },
+  { term: "Angular Meetup", detail: "Encuentro de la comunidad Angular." },
+]
 
 const people = [
   { title: "Liderar desde el cuidado", text: "Equipos sostenibles, donde conviven el bienestar y los resultados." },
@@ -48,16 +57,38 @@ export default function TalleresCharlasPage() {
     <SitePage>
       <PageHero
         tone="warm"
-        kicker="Talleres y charlas"
-        title="Una pausa para pensar y practicar en equipo."
-        lede="Encuentros prácticos sobre liderazgo, comunicación, calidad e IA. Los preparo según lo que tu equipo necesita."
+        kicker="Charlas y talleres"
+        title="Una pausa para pensar y practicar en comunidad."
+        lede="Charlas para eventos y comunidades, y talleres prácticos para equipos. Hablo de liderazgo, comunicación, calidad e IA."
+        media={
+          <Photo
+            photo="charla"
+            alt="Johana Ríos en el escenario, dando una charla sobre bugs organizacionales"
+            priority
+            className="mx-auto aspect-[4/3] max-w-xl object-[35%_50%] lg:mr-0"
+          />
+        }
       >
-        <PillLink href="/contacto">Quiero un taller para mi equipo</PillLink>
+        <PillLink href="/contacto">Quiero una charla o un taller</PillLink>
         <TextLink href="#formatos">Ver formatos</TextLink>
       </PageHero>
 
-      <Section>
-        <SectionTitle title="Personas, equipos y calidad" />
+      <Section id="charlas">
+        <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+          <div>
+            <h2 className="text-h2 font-normal text-balance">Charlas para eventos y comunidades</h2>
+            <p className="mt-4 mb-6 text-lg leading-relaxed text-pretty">
+              Comparto lo que vivo todos los días liderando personas, procesos de calidad y adopción de IA. Estos son
+              algunos de los espacios donde di charlas.
+            </p>
+            <TextLink href="/contacto">Invitarme a tu evento</TextLink>
+          </div>
+          <Facts items={events} />
+        </div>
+      </Section>
+
+      <Section tone="soft">
+        <SectionTitle title="Personas, equipos y calidad" sub="Temas para una charla o un taller." />
         <Columns items={people} cols={2} />
       </Section>
 
@@ -80,7 +111,7 @@ export default function TalleresCharlasPage() {
       </Section>
 
       <ClosingCta
-        title="¿Qué necesita conversar tu equipo?"
+        title="¿Qué necesita conversar tu equipo o tu comunidad?"
         text="Contame el contexto y te propongo un encuentro a medida."
       >
         <PillLink href="/contacto">Pedir una propuesta</PillLink>

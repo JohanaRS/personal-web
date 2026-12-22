@@ -102,13 +102,13 @@ export default function Home() {
         </div>
         <Actions className="mt-7 justify-between px-1">
           <p className="text-lg">¿Buscás algo para tu equipo o empresa?</p>
-          <TextLink href="/servicios#empresas">Conocer consultoría y talleres</TextLink>
+          <TextLink href="/servicios#empresas">Conocer consultoría, charlas y talleres</TextLink>
         </Actions>
       </Section>
 
       <section className="surface-inverse py-16 lg:py-24">
         <Container className="grid items-center gap-9 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
-          <Photo photo="about" alt="Johana Ríos con una taza de café y un cuaderno" className="aspect-square lg:aspect-[5/6]" />
+          <Photo photo="about" alt="Johana Ríos con una taza de café y un cuaderno" className="aspect-square object-[50%_25%] lg:aspect-[5/6]" />
           <div>
             <h2 className="text-h2 font-normal text-balance">Soy Joha, coach y líder tech.</h2>
             <p className="mt-6 mb-7 text-lg leading-relaxed text-pretty">

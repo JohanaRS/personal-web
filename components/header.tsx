@@ -17,7 +17,7 @@ const menus = [
       { label: "Coaching personal", hint: "Para vos", href: "/servicios/coaching-personal" },
       { label: "Coaching ejecutivo", hint: "Para profesionales y líderes", href: "/servicios/coaching-ejecutivo" },
       { label: "Consultoría", hint: "Para empresas", href: "/servicios/consultoria-organizacional" },
-      { label: "Talleres y charlas", hint: "Para equipos", href: "/servicios/talleres-charlas" },
+      { label: "Charlas y talleres", hint: "Para eventos y equipos", href: "/servicios/talleres-charlas" },
       { label: "Formación y mentoring QA", hint: "Para talento QA", href: "/servicios/formacion-qa" },
     ],
   },

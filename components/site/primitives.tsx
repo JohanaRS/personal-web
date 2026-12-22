@@ -227,7 +227,7 @@ export function LinkRows({
     <ul className="border-b border-foreground/25">
       {items.map((item) => (
         <li key={item.href}>
-          <Link
+          <SmartLink
             href={item.href}
             className="group grid grid-cols-[1fr_1.75rem] items-center gap-x-6 gap-y-1.5 border-t border-foreground/25 py-7 transition-colors hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:grid-cols-[14rem_1fr_2rem] lg:py-9"
           >
@@ -242,7 +242,7 @@ export function LinkRows({
               className="size-6 text-primary transition-transform duration-300 group-hover:translate-x-1.5"
               aria-hidden="true"
             />
-          </Link>
+          </SmartLink>
         </li>
       ))}
     </ul>

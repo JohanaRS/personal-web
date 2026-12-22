@@ -4,6 +4,7 @@ import {
   Columns,
   Container,
   Facts,
+  LinkRows,
   PageHero,
   PillLink,
   Section,
@@ -13,7 +14,7 @@ import {
 } from "@/components/site/primitives"
 import { LINKEDIN_URL } from "@/components/site/links"
 import { PauseLines } from "@/components/site/pause-lines"
-import { ArchPortrait } from "@/components/site/portrait"
+import { ArchPortrait, Photo } from "@/components/site/portrait"
 
 export const metadata: Metadata = {
   title: "Sobre mí | Johana Ríos",
@@ -41,6 +42,27 @@ const steps = [
   { title: "Estructura y orden", text: "Ordenamos el ruido con una metodología clara, que sostiene sin ser rígida." },
   { title: "Foco y prioridad", text: "Buscamos qué es importante de verdad. No se trata de hacer más." },
   { title: "Acción sostenible", text: "Cada sesión termina con pasos concretos, que cuidan tu energía y tu bienestar." },
+]
+
+const communities = [
+  {
+    kicker: "Cofundadora",
+    title: "UruQAy",
+    text: "Comunidad de calidad y testing en Uruguay.",
+    href: "https://uruqay.com/",
+  },
+  {
+    kicker: "Cofundadora",
+    title: "Entre Líderes",
+    text: "Comunidad para líderes que quieren delegar con confianza y usar la IA con criterio.",
+    href: "https://entrelideres.club/",
+  },
+  {
+    kicker: "Colaboradora y mentora",
+    title: "MujeresIT",
+    text: "Comunidad de mujeres en tecnología que trabaja por la equidad de género.",
+    href: "https://mujeresit.com/",
+  },
 ]
 
 const background = [
@@ -81,16 +103,30 @@ export default function SobreMiPage() {
       </section>
 
       <Section>
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
+        <div className="grid items-center gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+          <Photo
+            photo="casa"
+            alt="Johana Ríos en su casa, con una taza y un libro, mientras un gato descansa en la alfombra"
+            className="mx-auto aspect-[9/13] max-w-md object-top"
+          />
+          <div>
           <blockquote className="font-display text-[1.75rem] leading-snug text-primary text-balance lg:text-4xl">
             Soy puente entre lo humano y los procesos, entre la emoción y la evidencia, entre el bienestar y los
             resultados.
           </blockquote>
-          <div>
-            <h2 className="mb-6 text-h3 font-normal">Formación y experiencia</h2>
+            <h2 className="mt-10 mb-6 text-h3 font-normal">Formación y experiencia</h2>
             <Facts items={background} />
           </div>
         </div>
+      </Section>
+
+      <Section tone="soft">
+        <SectionTitle title="Comunidades de las que soy parte" sub="Creo en aprender y crecer con otras personas." />
+        <LinkRows items={communities} />
+        <p className="mt-8 text-lg leading-relaxed">
+          También doy charlas en eventos y comunidades de tecnología.{" "}
+          <TextLink href="/servicios/talleres-charlas#charlas">Ver charlas</TextLink>
+        </p>
       </Section>
 
       <ClosingCta

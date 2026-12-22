@@ -13,6 +13,7 @@ import {
 } from "@/components/site/primitives"
 import { CALENDLY_URL } from "@/components/site/links"
 import { PauseLines } from "@/components/site/pause-lines"
+import { ArchPortrait } from "@/components/site/portrait"
 
 export const metadata: Metadata = {
   title: "Coaching Personal con PNL | Johana Ríos",
@@ -51,6 +52,7 @@ export default function CoachingPersonalPage() {
           </>
         }
         lede="Una pausa para entender cómo pensás, sentís y decidís. Desde ahí, cambiás los patrones que te frenan, elegís hacia dónde ir y avanzás hacia tus objetivos, en cualquier área de tu vida."
+        media={<ArchPortrait photo="pausa" alt="Johana Ríos sonríe con una taza y un libro, sentada junto a la ventana" position="object-[50%_40%]" />}
         after={<PauseLines className="text-primary/45" />}
       >
         <PillLink href={CALENDLY_URL}>Agendar una charla</PillLink>

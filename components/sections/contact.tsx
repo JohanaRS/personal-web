@@ -18,7 +18,8 @@ const contactReasons = [
   "Coaching personal",
   "Coaching ejecutivo",
   "Consultoría para equipos o empresas",
-  "Talleres y charlas",
+  "Charla para un evento o comunidad",
+  "Taller para un equipo",
   "Formación y mentoring QA",
   "Otra consulta",
 ]

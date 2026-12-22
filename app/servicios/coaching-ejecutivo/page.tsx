@@ -12,6 +12,7 @@ import {
 } from "@/components/site/primitives"
 import { CALENDLY_URL } from "@/components/site/links"
 import { PauseLines } from "@/components/site/pause-lines"
+import { Photo } from "@/components/site/portrait"
 
 export const metadata: Metadata = {
   title: "Coaching Ejecutivo y Liderazgo | Johana Ríos",
@@ -41,10 +42,18 @@ export default function CoachingEjecutivoPage() {
         kicker="Coaching ejecutivo"
         title={
           <>
-            Para autoliderarte y mejorar <em className="text-signature">sin romperte</em> en el intento.
+            Para autoliderarte y mejorar <em className="whitespace-nowrap text-signature">sin romperte</em> en el intento.
           </>
         }
         lede="Una pausa para preguntarte quién sos en tu trabajo, quién querés ser y cómo llegar a tu próximo nivel. Desde ahí, convertís tus objetivos profesionales en acciones concretas."
+        media={
+          <Photo
+            photo="lider"
+            alt="Johana Ríos sonríe con su computadora en las manos"
+            priority
+            className="mx-auto aspect-[5/6] max-w-md object-[50%_20%] lg:mr-0 lg:max-w-[29rem]"
+          />
+        }
         after={<PauseLines className="text-signature/60" />}
       >
         <PillLink href={CALENDLY_URL}>Agendar una charla</PillLink>
