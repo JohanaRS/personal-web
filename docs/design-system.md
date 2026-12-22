@@ -108,13 +108,15 @@ Los tokens `--chart-*`, `--clay`, `--sidebar-*` y todo el bloque `.pausa-theme` 
 
 ## 7. Marca compartida
 
-`Header editorial` y `Footer editorial` reutilizan `BrandLogo`: horizontal oficial sobre Ivory en desktop (desde 1024 px), monograma JR por debajo de ese ancho y horizontal blanco sobre Deep Ocean en el footer. Se preservan las proporciones, los archivos, los favicons y los enlaces originales.
+`Header editorial` y `Footer editorial` reutilizan `BrandLogo`: horizontal oficial sobre Ivory en desktop (desde 1024 px), monograma JR por debajo de ese ancho y horizontal blanco sobre Deep Ocean en el footer. Se preservan las proporciones, los archivos maestros, los favicons y los enlaces originales.
+
+La web sirve versiones livianas de los maestros (`logo-horizontal-558.png`, `monograma-176.png`). El logo blanco del footer es `logo-blanco-calidad.png`, con la bajada aprobada por la propietaria: «Liderazgo · Coaching · Calidad».
 
 ## 8. Patrones de las páginas interiores
 
 | Ruta | Tratamiento visual |
 | --- | --- |
-| `/sobre-mi` | Introducción editorial, marco orgánico alrededor del retrato original, jerarquía narrativa y cierre suave. |
+| `/sobre-mi` | Introducción editorial, retrato original dentro del mismo arco de la portada, jerarquía narrativa y cierre suave. |
 | `/servicios` | Grilla de dos tarjetas destacadas y tres complementarias en desktop; medallones Sage, Deep Ocean, Aqua, Terracotta y Graphite en el orden aprobado. |
 | `/servicios/coaching-personal` | Warm Ivory y Sage, bloques de lectura y cierre sobre superficie suave. |
 | `/servicios/coaching-ejecutivo` | Hero centrado `surface-inverse`, CTA Aqua y secciones de lectura claras. |

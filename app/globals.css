@@ -400,10 +400,6 @@
   background-color: var(--card);
 }
 
-.he-interior .he-portrait {
-  border-radius: 44% 44% 0 0 / 28% 28% 0 0;
-}
-
 .he-interior.he-resources > div {
   padding-block-start: var(--he-section-space);
 }

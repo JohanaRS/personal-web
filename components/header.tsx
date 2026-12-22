@@ -91,7 +91,7 @@ export function Header({ editorial = false }: { editorial?: boolean }) {
           <nav className="hidden lg:flex lg:items-center lg:gap-1">
             <Link
               href="/"
-              className={`relative px-4 py-2 text-[15px] font-medium transition-all duration-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 group ${
+              className={`relative whitespace-nowrap px-2.5 py-2 text-[15px] xl:px-4 font-medium transition-all duration-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 group ${
                 isActive("/") && pathname === "/" ? "text-primary" : "text-foreground/80 hover:text-primary"
               }`}
             >
@@ -103,7 +103,7 @@ export function Header({ editorial = false }: { editorial?: boolean }) {
 
             <Link
               href="/sobre-mi"
-              className={`relative px-4 py-2 text-[15px] font-medium transition-all duration-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 group ${
+              className={`relative whitespace-nowrap px-2.5 py-2 text-[15px] xl:px-4 font-medium transition-all duration-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 group ${
                 isActive("/sobre-mi") ? "text-primary" : "text-foreground/80 hover:text-primary"
               }`}
             >
@@ -124,7 +124,7 @@ export function Header({ editorial = false }: { editorial?: boolean }) {
                 type="button"
                 aria-expanded={servicesOpen}
                 onClick={() => setServicesOpen(!servicesOpen)}
-                className={`inline-flex items-center gap-1 px-4 py-2 text-[15px] font-medium transition-all duration-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
+                className={`inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-2 text-[15px] xl:px-4 font-medium transition-all duration-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
                   isActive("/servicios") ? "text-primary" : "text-foreground/80 hover:text-primary"
                 }`}
               >
@@ -169,7 +169,7 @@ export function Header({ editorial = false }: { editorial?: boolean }) {
               <button
                 type="button"
                 onClick={() => setResourcesOpen(!resourcesOpen)}
-                className={`inline-flex items-center gap-1 px-4 py-2 text-[15px] font-medium transition-all duration-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
+                className={`inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-2 text-[15px] xl:px-4 font-medium transition-all duration-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
                   isActive("/recursos") ? "text-primary" : "text-foreground/80 hover:text-primary"
                 }`}
               >
@@ -207,7 +207,7 @@ export function Header({ editorial = false }: { editorial?: boolean }) {
             <Link
               href="/growth-os"
               aria-current={isActive("/growth-os") ? "page" : undefined}
-              className={`relative px-4 py-2 text-[15px] font-medium transition-all duration-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 group ${
+              className={`relative whitespace-nowrap px-2.5 py-2 text-[15px] xl:px-4 font-medium transition-all duration-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 group ${
                 isActive("/growth-os") ? "text-primary" : "text-foreground/80 hover:text-primary"
               }`}
             >
@@ -219,7 +219,7 @@ export function Header({ editorial = false }: { editorial?: boolean }) {
 
             <Link
               href="/contacto"
-              className={`relative px-4 py-2 text-[15px] font-medium transition-all duration-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 group ${
+              className={`relative whitespace-nowrap px-2.5 py-2 text-[15px] xl:px-4 font-medium transition-all duration-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 group ${
                 isActive("/contacto") ? "text-primary" : "text-foreground/80 hover:text-primary"
               }`}
             >
