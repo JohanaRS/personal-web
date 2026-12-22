@@ -73,8 +73,8 @@ export default function FormacionQAPage() {
           calidad del producto.
         </blockquote>
         <p className="mt-8 max-w-measure text-lg leading-relaxed text-pretty">
-          Lo digo desde la experiencia: lideré equipos de QA, formé talento junior, diseñé procesos de calidad y
-          acompañé la adopción de IA.
+          Lo digo desde mi trabajo de todos los días: como manager en una software factory, lidero procesos de calidad y la
+          adopción de IA. También formé talento junior.
         </p>
       </Section>
 

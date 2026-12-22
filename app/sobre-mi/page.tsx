@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const story = [
   {
     title: "La tecnología",
-    text: "Lideré equipos, procesos y calidad de software. Ahí descubrí que los resultados dependen de cómo las personas se comunican, cómo viven su trabajo y qué tan congruente es con el resto de su vida.",
+    text: "Trabajo como manager en una software factory, donde lidero procesos de calidad y la adopción de IA. En este camino descubrí que los resultados dependen de cómo las personas se comunican, cómo viven su trabajo y qué tan congruente es con el resto de su vida.",
   },
   {
     title: "El coaching",

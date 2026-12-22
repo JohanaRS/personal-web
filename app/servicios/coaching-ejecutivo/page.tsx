@@ -65,7 +65,7 @@ export default function CoachingEjecutivoPage() {
       <Section>
         <SectionTitle
           title="Te acompaño desde la experiencia."
-          sub="Trabajé como manager en una empresa de tecnología. Conozco la presión, los plazos, las conversaciones difíciles y el desafío de equilibrar resultados con bienestar."
+          sub="Trabajo como manager en una software factory, donde lidero procesos de calidad y la adopción de IA. Conozco desde adentro la presión, los plazos, las conversaciones difíciles y el desafío de equilibrar resultados con bienestar."
           className="mb-6 lg:mb-6"
         />
         <p className="max-w-measure text-lg leading-relaxed text-pretty">
