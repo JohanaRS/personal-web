@@ -113,8 +113,396 @@
   background-color: color-mix(in oklab, var(--primary) 88%, var(--olive));
 }
 
+/*
+ * Button presentation variables. Defaults reproduce the production (main) button
+ * exactly, so tools and /growth-os render unchanged; .theme-human-evolution overrides them.
+ */
+[data-slot='button'] {
+  --btn-radius: calc(var(--radius) - 2px);
+  --btn-from: var(--primary);
+  --btn-via: var(--primary);
+  --btn-to: oklch(0.35 0.06 125);
+  --btn-hover-from: oklch(0.35 0.06 125);
+  --btn-hover-via: var(--primary);
+  --btn-hover-to: oklch(0.55 0.1 125);
+  --btn-hover-shadow: 0 0 20px rgba(85, 107, 47, 0.4);
+  --btn-hover-scale: 1.02;
+  --btn-active-scale: 0.98;
+  --btn-outline-width: 2px;
+  --btn-ring: color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+/*
+ * Human Evolution — Human-Centered Editorial (opt-in scope).
+ * Applied only to in-scope routes, header and footer. :root keeps production values.
+ * Palette source of truth: docs/design-system.md
+ */
+.theme-human-evolution {
+  /* Brand palette (exact HEX) */
+  --brand-primary: #203c3d; /* Deep Ocean */
+  --brand-signature: #85ced1; /* Aqua Splash */
+  --brand-ivory: #f5f1e8; /* Warm Ivory */
+  --brand-secondary: #a5b19a; /* Soft Sage */
+  --brand-warm: #b8715d; /* Terracotta */
+  --brand-graphite: #303638; /* Graphite */
+
+  /* Semantic: light surface (default inside the scope) */
+  --background: var(--brand-ivory);
+  --foreground: var(--brand-graphite);
+  --surface: color-mix(in oklab, var(--brand-ivory) 88%, var(--brand-secondary));
+  --surface-foreground: var(--brand-graphite);
+  --card: var(--surface);
+  --card-foreground: var(--brand-graphite);
+  --popover: var(--brand-ivory);
+  --popover-foreground: var(--brand-graphite);
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--brand-ivory);
+  --primary-hover: color-mix(in oklab, var(--brand-primary) 88%, var(--brand-signature));
+  --secondary: var(--brand-secondary);
+  --secondary-foreground: var(--brand-graphite);
+  --accent: var(--brand-signature); /* surface only: Aqua on Ivory is 1.59:1 */
+  --accent-foreground: var(--brand-primary);
+  --cta: var(--brand-signature);
+  --cta-foreground: var(--brand-primary);
+  --cta-hover: color-mix(in oklab, var(--brand-signature) 85%, var(--brand-ivory));
+  --signature: var(--brand-signature);
+  --warm: var(--brand-warm); /* large text, icons and graphics only (3.35:1) */
+  --muted: color-mix(in oklab, var(--brand-ivory) 80%, var(--brand-secondary));
+  --muted-foreground: color-mix(in oklab, var(--brand-graphite) 82%, var(--brand-ivory));
+  --border: color-mix(in oklab, var(--brand-primary) 16%, var(--brand-ivory));
+  --input: color-mix(in oklab, var(--brand-primary) 55%, var(--brand-ivory)); /* 3.26:1, WCAG 1.4.11 */
+  --ring: var(--brand-primary);
+  --radius: 0.75rem;
+
+  /* Section surfaces */
+  --hero: var(--brand-primary);
+  --hero-foreground: var(--brand-ivory);
+  /* Footer stays light: the footer logos have an opaque white background. */
+  --footer: var(--surface);
+  --footer-foreground: var(--brand-graphite);
+
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Dark Deep Ocean surface, nested inside the scope (e.g. hero, closing CTA). */
+.theme-human-evolution .surface-inverse {
+  --background: var(--brand-primary);
+  --foreground: var(--brand-ivory);
+  --surface: color-mix(in oklab, var(--brand-primary) 90%, var(--brand-signature));
+  --surface-foreground: var(--brand-ivory);
+  --card: var(--surface);
+  --card-foreground: var(--brand-ivory);
+  --muted-foreground: color-mix(in oklab, var(--brand-ivory) 78%, var(--brand-primary));
+  --primary: var(--brand-signature);
+  --primary-foreground: var(--brand-primary);
+  --primary-hover: color-mix(in oklab, var(--brand-signature) 85%, var(--brand-ivory));
+  --border: color-mix(in oklab, var(--brand-signature) 28%, var(--brand-primary));
+  --input: color-mix(in oklab, var(--brand-signature) 55%, var(--brand-primary));
+  --ring: var(--brand-signature);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.he-editorial {
+  --he-display-size: clamp(2.5rem, 1.4rem + 3.4vw, 4.25rem);
+  --he-h2-size: clamp(2rem, 1.25rem + 2.4vw, 3.5rem);
+  --he-h3-size: clamp(1.375rem, 1.05rem + 1vw, 1.875rem);
+  --he-display-leading: 1.06;
+  --he-h2-leading: 1.12;
+  --he-h3-leading: 1.25;
+  --he-eyebrow-tracking: 0.12em;
+  --he-display-font: var(--font-newsreader), Georgia, serif;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+
+.he-interior {
+  --he-gutter: clamp(1.25rem, 4vw, 2rem);
+  --he-section-space: clamp(3.25rem, 6.5vw, 6.5rem);
+  --he-page-accent: var(--brand-secondary);
+  --he-hero-surface: var(--card);
+  padding-block-start: 4rem;
+}
+
+.he-interior:is(.he-services, .he-resources, .he-executive, .he-consulting) {
+  --he-page-accent: var(--brand-signature);
+}
+
+.he-interior:is(.he-workshops, .he-contact) {
+  --he-page-accent: var(--brand-warm);
+  --he-hero-surface: color-mix(in oklab, var(--brand-ivory) 88%, var(--brand-warm));
+}
+
+.he-interior.he-qa {
+  --he-page-accent: var(--brand-graphite);
+  --he-hero-surface: var(--muted);
+}
+
+.he-interior > section {
+  padding-block: var(--he-section-space);
+}
+
+.he-interior > section:first-child {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-bottom: 1px solid var(--border);
+  background-image: none;
+}
+
+.he-interior > section:first-child:not(.surface-inverse) {
+  background-color: var(--he-hero-surface);
+}
+
+.he-interior > section:first-child::before,
+.he-interior > section:first-child::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: -7rem;
+  inset-block-start: 12%;
+  inline-size: clamp(12rem, 38vw, 36rem);
+  aspect-ratio: 0.85;
+  border: 1px solid var(--he-page-accent);
+  border-radius: 50%;
+  opacity: 0.4;
+  transform: rotate(27deg);
+  pointer-events: none;
+}
+
+.he-interior.he-workshops > section:first-child::before,
+.he-interior.he-workshops > section:first-child::after {
+  content: none;
+}
+
+.he-interior > section:first-child::after {
+  inset-inline-end: -9rem;
+  inset-block-start: 18%;
+}
+
+.he-interior > section:first-child > div {
+  padding-inline: var(--he-gutter);
+}
+
+.he-interior > section:first-child :where(h1) {
+  font-size: var(--he-display-size);
+  line-height: var(--he-display-leading);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.he-interior > section:first-child :where(p) {
+  max-inline-size: 60ch;
+  margin-inline: auto;
+  text-wrap: pretty;
+}
+
+.he-interior > section:first-child :where(span.uppercase) {
+  font-weight: 700;
+  letter-spacing: var(--he-eyebrow-tracking);
+}
+
+.he-interior :where(h2, h3) {
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.he-interior :where(h2) {
+  font-size: var(--he-h2-size);
+  line-height: var(--he-h2-leading);
+}
+
+.he-interior :where(h3) {
+  font-size: var(--he-h3-size);
+  line-height: var(--he-h3-leading);
+}
+
+.he-interior:is(.he-service, .he-about) > section:last-child {
+  border-top: 1px solid var(--border);
+  background-color: var(--muted);
+}
+
+.he-interior :where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.he-interior [data-slot='button'] {
+  border-color: var(--input);
+  max-inline-size: 100%;
+  min-block-size: 2.75rem;
+  block-size: auto;
+  padding-block: 0.625rem;
+  white-space: normal;
+  text-align: center;
+}
+
+.he-interior .he-listing-card {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: var(--foreground);
+  background-color: var(--background);
+  border-color: var(--border);
+  transition: border-color 200ms;
+}
+
+.he-interior .he-listing-card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -2.5rem -2.5rem auto auto;
+  inline-size: 6rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--he-card-accent, var(--he-page-accent));
+  border-radius: 50%;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.he-interior .he-listing-card:is(:hover, :focus-within) {
+  border-color: var(--primary);
+}
+
+.he-interior .he-service-card {
+  --he-card-accent: var(--brand-secondary);
+  --he-icon-ink: var(--brand-graphite);
+}
+
+.he-interior .he-service-card:nth-child(2) {
+  --he-card-accent: var(--brand-primary);
+  --he-icon-ink: var(--brand-ivory);
+}
+
+.he-interior .he-service-card:nth-child(3) {
+  --he-card-accent: var(--brand-signature);
+  --he-icon-ink: var(--brand-primary);
+}
+
+.he-interior .he-service-card:nth-child(4) {
+  --he-card-accent: var(--brand-warm);
+  --he-icon-ink: var(--brand-ivory);
+}
+
+.he-interior .he-service-card:nth-child(5) {
+  --he-card-accent: var(--brand-graphite);
+  --he-icon-ink: var(--brand-ivory);
+}
+
+.he-interior .he-service-icon {
+  background-color: var(--he-card-accent);
+  color: var(--he-icon-ink);
+}
+
+.he-interior.he-services > section:nth-child(2) {
+  background-color: var(--card);
+}
+
+.he-interior.he-resources > div {
+  padding-block-start: var(--he-section-space);
+}
+
+.he-interior.he-resources section[aria-labelledby] + section[aria-labelledby] {
+  border-top: 1px solid var(--border);
+  padding-block-start: var(--he-section-space);
+}
+
+.he-interior.he-contact :where(input, select, textarea) {
+  border-color: var(--input);
+  min-inline-size: 0;
+  min-block-size: 3rem;
+  font-size: 1rem;
+}
+
+.he-interior.he-contact :where(input, select, textarea):hover {
+  border-color: var(--primary);
+}
+
+.he-interior.he-contact :where(a p) {
+  overflow-wrap: anywhere;
+}
+
+.he-interior .he-form-error {
+  color: var(--brand-graphite);
+  background-color: color-mix(in oklab, var(--brand-ivory) 80%, var(--brand-warm));
+  border: 1px solid var(--brand-warm);
+}
+
+@media (min-width: 64rem) {
+  .he-interior {
+    padding-block-start: 5rem;
+  }
+
+  .he-interior:is(.he-about, .he-consulting, .he-qa) > section:first-child > div > div {
+    margin-inline: 0 auto;
+    text-align: start;
+  }
+
+  .he-interior:is(.he-about, .he-consulting, .he-qa) > section:first-child :where(p) {
+    margin-inline: 0 auto;
+  }
+
+  .he-interior:is(.he-about, .he-consulting, .he-qa) > section:first-child :where(.justify-center) {
+    justify-content: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .he-interior *, .he-interior *::before, .he-interior *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.he-editorial .he-faq-question {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+
+.he-editorial [data-slot="button"] {
+  font-weight: 600;
+}
+
+/* Single staggered entrance for the hero. */
+@keyframes he-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.theme-human-evolution .he-rise {
+  animation: he-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--he-delay, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-human-evolution .he-rise {
+    animation: none;
+  }
+}
+
+.theme-human-evolution [data-slot='button'],
+.theme-human-evolution[data-slot='button'] {
+  --btn-radius: var(--radius-pill);
+  --btn-from: var(--primary);
+  --btn-via: var(--primary);
+  --btn-to: var(--primary);
+  --btn-hover-from: var(--primary-hover);
+  --btn-hover-via: var(--primary-hover);
+  --btn-hover-to: var(--primary-hover);
+  --btn-hover-shadow: 0 0 #0000;
+  --btn-hover-scale: 1;
+  --btn-active-scale: 0.98;
+  --btn-outline-width: 1px;
+  --btn-ring: var(--ring);
+}
+
 @theme inline {
-  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--he-display-font, var(--font-fraunces), Georgia, serif);
   --color-olive: var(--olive);
   --color-sage: var(--sage);
   --font-sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
@@ -156,6 +544,64 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Human Evolution tokens: resolve only inside .theme-human-evolution */
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-signature: var(--brand-signature);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-warm: var(--brand-warm);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-cta: var(--cta);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-cta-hover: var(--cta-hover);
+  --color-signature: var(--signature);
+  --color-warm: var(--warm);
+  --color-hero: var(--hero);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-footer: var(--footer);
+  --color-footer-foreground: var(--footer-foreground);
+
+  /* Fluid type scale */
+  --text-display: var(--he-display-size, clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem));
+  --text-display--line-height: var(--he-display-leading, 1.02);
+  --text-display--letter-spacing: -0.025em;
+  --text-hero-title: clamp(2.375rem, 1.4rem + 3vw, 4.5rem);
+  --text-hero-title--line-height: 1.06;
+  --text-hero-title--letter-spacing: -0.02em;
+  --text-h1: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: var(--he-h2-size, clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem));
+  --text-h2--line-height: var(--he-h2-leading, 1.15);
+  --text-h2--letter-spacing: -0.015em;
+  --text-h3: var(--he-h3-size, clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem));
+  --text-h3--line-height: var(--he-h3-leading, 1.3);
+  --text-h3--letter-spacing: -0.01em;
+  --text-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: var(--he-eyebrow-tracking, 0.14em);
+  --text-eyebrow--font-weight: 500;
+
+  /* Spacing and widths */
+  --spacing-section: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --spacing-section-sm: clamp(3rem, 2rem + 4vw, 5.5rem);
+  --spacing-gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+  --container-content: 76rem;
+  --container-narrow: 48rem;
+  --container-measure: 62ch;
+
+  /* Surfaces */
+  --radius-card: calc(var(--radius) + 4px);
+  --radius-control: calc(var(--radius) - 2px);
+  --radius-pill: 9999px;
+  --shadow-soft: 0 1px 2px rgb(32 60 61 / 0.05), 0 12px 32px -16px rgb(32 60 61 / 0.18);
+  --shadow-hairline: 0 0 0 1px var(--border);
 }
 
 @layer base {
@@ -164,6 +610,15 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  .theme-human-evolution :where(h1, h2, h3) {
+    font-family: var(--he-display-font, var(--font-fraunces), Georgia, serif);
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+  }
+  .theme-human-evolution ::selection {
+    background-color: color-mix(in oklab, var(--brand-signature) 45%, transparent);
+    color: var(--brand-primary);
   }
 }
 

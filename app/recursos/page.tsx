@@ -48,7 +48,7 @@ function ResourceCard({ title, href, text, tag }: { title: string; href: string;
   return (
     <Link
       href={href}
-      className="group flex h-full flex-col gap-3 rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40"
+      className="he-listing-card group flex h-full flex-col gap-3 rounded-2xl border p-6 sm:p-7"
     >
       {tag && <span className="text-xs font-semibold uppercase tracking-wider text-primary">{tag}</span>}
       <h3 className="text-xl font-semibold text-foreground">{title}</h3>
@@ -64,8 +64,8 @@ function ResourceCard({ title, href, text, tag }: { title: string; href: string;
 export default function RecursosPage() {
   return (
     <>
-      <Header />
-      <main className="pt-16 lg:pt-20">
+      <Header editorial />
+      <main className="theme-human-evolution he-editorial he-interior he-resources">
         <section className="bg-gradient-to-b from-secondary/30 to-background py-16 lg:py-24">
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
             <span className="text-sm font-medium uppercase tracking-wider text-primary">Recursos</span>
@@ -112,7 +112,7 @@ export default function RecursosPage() {
           </section>
         </div>
       </main>
-      <Footer />
+      <Footer editorial />
     </>
   )
 }
